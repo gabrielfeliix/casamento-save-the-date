@@ -4,7 +4,7 @@ import type { Casamento, Pessoa } from './api.ts';
 import { el, ICONE } from './comum/dom.ts';
 import { deCentavos } from './comum/dinheiro.ts';
 import { arrumarNome } from './comum/nome.ts';
-import type { Mesa } from './mesa.ts';
+import { criarRoda } from './roda.ts';
 
 export const FALTA_NOME = 'Escreva o seu nome';
 export const nomeVale = (n: string) => [...arrumarNome(n)].length >= 2;
@@ -39,16 +39,17 @@ export function linhaDoWhatsapp(valor: string, mudou: (v: string) => void, segui
 }
 export const reclamarWhatsapp = (v: string) => (v.replace(/\D/g, '') ? 'Confira o número. É o DDD e mais 9 algarismos, como 84 99999 0000' : 'Escreva o seu WhatsApp com DDD, como 84 99999 0000');
 
-/** Quem vem junto: uma linha por pessoa, com somar e tirar. `primeiro` é quem confirma, que já está na mesa. `cheia`: o que dizer quando não cabe mais ninguém. */
-export function listaDeQuem({ primeiro, pessoas, casamento, mesa, mudou, seguir, cheia }: { primeiro: () => string; pessoas: Pessoa[]; casamento: Pick<Casamento, 'maximo' | 'crianca'>; mesa: Mesa; mudou: (p: Pessoa[]) => void; seguir: () => void; cheia?: string }) {
+/** Quem vem junto: uma linha por pessoa, com somar e tirar. `primeiro` é quem confirma, que abre a roda dos nomes. `cheia`: o que dizer quando não cabe mais ninguém. */
+export function listaDeQuem({ primeiro, pessoas, casamento, mudou, seguir, cheia }: { primeiro: () => string; pessoas: Pessoa[]; casamento: Pick<Casamento, 'maximo' | 'crianca'>; mudou: (p: Pessoa[]) => void; seguir: () => void; cheia?: string }) {
   const { maximo, crianca } = casamento, lista = el('ul', { classe: 'quem' }), fala = el('p', { classe: 'so-leitor', role: 'status' });
   const limite = el('p', { classe: 'tela-miudo', hidden: true }, cheia ?? `Cada confirmação leva até ${quantasPessoas(maximo)}. Se faltou alguém, fale com a gente.`);
+  const roda = criarRoda(), dono = {}, girar = () => roda.por([{ chave: dono, nome: primeiro() }, ...atuais.map((p) => ({ chave: p, nome: p.nome }))]);
   let atuais: Pessoa[] = pessoas.map((p) => ({ ...p })), numero = 0;
   const linhas: { li: HTMLElement; pessoa: Pessoa; entrada: HTMLInputElement; erro: HTMLElement }[] = [];
-  const somar = el('button', { classe: 'somar', type: 'button', click: () => { if (atuais.length + 1 >= maximo) return; const p = { nome: '', crianca: false }; atuais.push(p); const l = por(p, true); contar(`Agora são ${quantasPessoas(atuais.length + 1)}`); l.entrada.focus(); l.li.scrollIntoView({ block: 'nearest' }); } }, el('span', { classe: 'somar-sinal' }, ICONE.mais()), el('span', {}));
+  const somar = el('button', { classe: 'somar', type: 'button', click: () => { if (atuais.length + 1 >= maximo) return; const p = { nome: '', crianca: false }; atuais.push(p); const l = por(p, true); contar(`Agora são ${quantasPessoas(atuais.length + 1)}`); l.entrada.focus(); const ver = () => l.li.scrollIntoView({ block: 'nearest' }); ver(); setTimeout(ver, 420); } }, el('span', { classe: 'somar-sinal' }, ICONE.mais()), el('span', {}));
 
   function contar(dizer = '') {
-    mesa.por([primeiro(), ...atuais.map((p) => p.nome)]);
+    girar();
     const cheio = atuais.length + 1 >= maximo;
     somar.hidden = cheio; limite.hidden = !cheio || (maximo < 2 && !cheia);
     somar.lastElementChild!.textContent = atuais.length ? 'Somar mais uma pessoa' : 'Vem mais alguém comigo';
@@ -81,5 +82,6 @@ export function listaDeQuem({ primeiro, pessoas, casamento, mesa, mudou, seguir,
     if (falta) { falta.erro.textContent = 'Escreva o nome ou tire esta pessoa'; falta.entrada.setAttribute('aria-invalid', 'true'); falta.entrada.focus(); return null; }
     return atuais.map((p) => ({ nome: arrumarNome(p.nome), crianca: crianca.ate > 0 && p.crianca }));
   }
-  return { raiz: el('div', { classe: 'quem-caixa' }, lista, somar, limite, crianca.ate > 0 && crianca.valor > 0 && el('p', { classe: 'tela-miudo' }, 'O valor do rodízio é repassado inteiro ao restaurante'), fala), conferir };
+  // `girar`: o nome de quem confirma mudou em outro campo
+  return { raiz: el('div', { classe: 'quem-caixa' }, roda.raiz, lista, somar, limite, fala), conferir, girar };
 }

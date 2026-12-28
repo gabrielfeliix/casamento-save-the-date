@@ -71,7 +71,7 @@ const rodizio = () => parte('rodizio', (p) => [p.ajustes.valor, p.ajustes.crianc
       campo('Valor por pessoa', dinheiro('valor', a.valor)), campo('Criança', ate), valorDela,
       el('fieldset', { classe: 'grupo' }, el('legend', { classe: 'legenda' }, 'Como cada um pode acertar'),
         interruptor('agora', 'Pagar pelo site', comPix ? 'Na hora de confirmar ou depois, pelo link da pessoa' : 'Só aparece depois que o Pix ou o cartão estiver ligado', a.formas.agora),
-        interruptor('depois', 'Passar o valor depois', 'A pessoa escolhe o mês e vocês chamam no WhatsApp', a.formas.depois),
+        interruptor('depois', 'Pagar depois', 'A pessoa escolhe o mês e vocês chamam no WhatsApp', a.formas.depois),
         interruptor('dia', 'Pagar no dia', 'Direto no restaurante', a.formas.dia)),
       campo('Até quando passar o valor', dia('prazo', a.prazo), a.prazo ? '' : 'Sem data, os meses vão até setembro de 2027'))];
 });

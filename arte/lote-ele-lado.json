@@ -1,0 +1,50 @@
+{
+ "paleta": "Keep every colour of IMAGE 1. No text, no letters, no numbers, no watermark.",
+ "estilos": {},
+ "pecas": [
+  {
+   "nome": "nova2-andar-a",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "bruto/nova-andar.png",
+    "refs/modelo-nova.jpg",
+    "refs/ele-foto.jpg"
+   ],
+   "prompt": "Three images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet of the couple. IMAGE 3 is a photo of the real man, only to understand his head shape, jaw, beard and build. Redraw IMAGE 1 with ONE single change: the MAN's head and upper body. Today his head is a pure side profile with a big round balloon skull, tiny face and soft narrow body: it looks like an alien child, that is wrong. Redraw him as the grown man of the photo, in this same cartoon style: his head is turned three quarters towards the viewer, looking ahead to the right with a relaxed smile, so both eyes, both brows, the nose and the whole beard are visible, as in the model sheet; an adult male head, taller than wide, flat at the back, clearly SMALLER skull volume than now (the hair adds only a thin short layer on top, sharp low skin fade on the sides, squared straight hairline), broad forehead, thick straight dark brows, strong wide squared jaw and firm chin with a full dark short boxed beard and moustache, normal sized calm brown eyes without eyelashes, straight broad nose; a thick strong neck; broad square shoulders, a deep chest, straight back, strong arms, straight narrow hips, a firm confident masculine stride. His clothes, his height, his legs, feet, arms, hands, the action and the place in every cell stay as in IMAGE 1. The WOMAN stays exactly identical to IMAGE 1 in every cell. Every prop stays the same. His head is identical in size and design in all cells. Keep the exact same grid of 3 columns by 2 rows, the same drawing in each cell at the same position and scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches; cartoon, never realistic. No grid lines, no ground, no cast shadow, nothing cropped."
+  },
+  {
+   "nome": "nova2-andar-b",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "bruto/nova-andar.png",
+    "refs/modelo-nova.jpg",
+    "refs/ele-foto.jpg"
+   ],
+   "prompt": "Three images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet of the couple. IMAGE 3 is a photo of the real man, only to understand his head shape, jaw, beard and build. Redraw IMAGE 1 with ONE single change: the MAN's head and upper body. Today his head is a pure side profile with a big round balloon skull, tiny face and soft narrow body: it looks like an alien child, that is wrong. Redraw him as the grown man of the photo, in this same cartoon style: his head is turned three quarters towards the viewer, looking ahead to the right with a relaxed smile, so both eyes, both brows, the nose and the whole beard are visible, as in the model sheet; an adult male head, taller than wide, flat at the back, clearly SMALLER skull volume than now (the hair adds only a thin short layer on top, sharp low skin fade on the sides, squared straight hairline), broad forehead, thick straight dark brows, strong wide squared jaw and firm chin with a full dark short boxed beard and moustache, normal sized calm brown eyes without eyelashes, straight broad nose; a thick strong neck; broad square shoulders, a deep chest, straight back, strong arms, straight narrow hips, a firm confident masculine stride. His clothes, his height, his legs, feet, arms, hands, the action and the place in every cell stay as in IMAGE 1. The WOMAN stays exactly identical to IMAGE 1 in every cell. Every prop stays the same. His head is identical in size and design in all cells. Keep the exact same grid of 3 columns by 2 rows, the same drawing in each cell at the same position and scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches; cartoon, never realistic. No grid lines, no ground, no cast shadow, nothing cropped."
+  },
+  {
+   "nome": "nova2-rodar-a",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "bruto/nova-rodar.png",
+    "refs/modelo-nova.jpg",
+    "refs/ele-foto.jpg"
+   ],
+   "prompt": "Three images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet of the couple. IMAGE 3 is a photo of the real man, only to understand his head shape, jaw, beard and build. Redraw IMAGE 1 with ONE single change: the MAN's head and upper body. Today his head is a pure side profile with a big round balloon skull, tiny face and soft narrow body: it looks like an alien child, that is wrong. Redraw him as the grown man of the photo, in this same cartoon style: his head is seen three quarters instead of pure profile wherever IMAGE 1 shows it from the side, still looking at her, so both eyes, both brows, the nose and the whole beard are visible, as in the model sheet; an adult male head, taller than wide, flat at the back, clearly SMALLER skull volume than now (the hair adds only a thin short layer on top, sharp low skin fade on the sides, squared straight hairline), broad forehead, thick straight dark brows, strong wide squared jaw and firm chin with a full dark short boxed beard and moustache, normal sized calm brown eyes without eyelashes, straight broad nose; a thick strong neck; broad square shoulders, a deep chest, straight back, strong arms, straight narrow hips, a firm confident masculine stride. His clothes, his height, his legs, feet, arms, hands, the action and the place in every cell stay as in IMAGE 1. The WOMAN stays exactly identical to IMAGE 1 in every cell. Every prop stays the same. His head is identical in size and design in all cells. Keep the exact same grid of 3 columns by 2 rows, the same drawing in each cell at the same position and scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches; cartoon, never realistic. No grid lines, no ground, no cast shadow, nothing cropped."
+  },
+  {
+   "nome": "nova2-rodar-b",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "bruto/nova-rodar.png",
+    "refs/modelo-nova.jpg",
+    "refs/ele-foto.jpg"
+   ],
+   "prompt": "Three images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet of the couple. IMAGE 3 is a photo of the real man, only to understand his head shape, jaw, beard and build. Redraw IMAGE 1 with ONE single change: the MAN's head and upper body. Today his head is a pure side profile with a big round balloon skull, tiny face and soft narrow body: it looks like an alien child, that is wrong. Redraw him as the grown man of the photo, in this same cartoon style: his head is seen three quarters instead of pure profile wherever IMAGE 1 shows it from the side, still looking at her, so both eyes, both brows, the nose and the whole beard are visible, as in the model sheet; an adult male head, taller than wide, flat at the back, clearly SMALLER skull volume than now (the hair adds only a thin short layer on top, sharp low skin fade on the sides, squared straight hairline), broad forehead, thick straight dark brows, strong wide squared jaw and firm chin with a full dark short boxed beard and moustache, normal sized calm brown eyes without eyelashes, straight broad nose; a thick strong neck; broad square shoulders, a deep chest, straight back, strong arms, straight narrow hips, a firm confident masculine stride. His clothes, his height, his legs, feet, arms, hands, the action and the place in every cell stay as in IMAGE 1. The WOMAN stays exactly identical to IMAGE 1 in every cell. Every prop stays the same. His head is identical in size and design in all cells. Keep the exact same grid of 3 columns by 2 rows, the same drawing in each cell at the same position and scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches; cartoon, never realistic. No grid lines, no ground, no cast shadow, nothing cropped."
+  }
+ ]
+}

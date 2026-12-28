@@ -3,8 +3,8 @@ import { boneco, quieto, trazer } from '../boneco.ts';
 import { costurar, type Costura } from '../comum/costura.ts';
 import { acompanhar, limitar, movimento } from '../comum/rolagem.ts';
 
-/** Quanto do quadro eles andam a cada desenho, para os pés não escorregarem. */
-const PASSO = 0.14;
+/** Quanto do quadro eles andam numa volta inteira dos desenhos, para os pés não escorregarem. */
+const VOLTA = 0.84;
 export function noticia() {
   const historia = document.querySelector<HTMLElement>('.historia')!, caminho = historia.querySelector<HTMLElement>('.caminhada')!, dupla = caminho.querySelector<HTMLElement>('.andantes')!, quadro = historia.querySelector<HTMLElement>('.quadro')!;
   const svg = historia.querySelector<SVGSVGElement>('.fio')!, fio = svg.querySelector('g')!;
@@ -33,9 +33,9 @@ export function noticia() {
   const ir = movimento((dt) => {
     const k = 1 - Math.exp(-dt * 7), dx = (alvo - x) * k; x += dx; x2 += (alvo2 - x2) * k;
     andado += dx;
-    if (Math.abs(alvo - x) > 1.5) { paradoHa = 0; mostrar(true); andar.quadro(Math.floor(andado / (larga * PASSO))); }
+    if (Math.abs(alvo - x) > 1.5) { paradoHa = 0; mostrar(true); andar.quadro(andado / (larga * VOLTA) * andar.n); }
     // parou de rolar: eles param numa pose boa, de mãos dadas, olhando para quem visita
-    else if ((paradoHa += dt) > 0.12 && !andar.el.hidden) { mostrar(false); void parados.tocar(1.6, [5, 5, 0, 0, 2, 0, 1, 1, 0, 5, 4, 4, 2]); }
+    else if ((paradoHa += dt) > 0.12 && !andar.el.hidden) { mostrar(false); void parados.roteiro([[5, 1100], [0, 1200], [2, 500], [1, 1200], [0, 700], [5, 800], [4, 1300]]); }
     por();
     return Math.abs(alvo - x) > 0.4 || Math.abs(alvo2 - x2) > 0.002 || paradoHa <= 0.12;
   });

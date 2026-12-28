@@ -1,4 +1,4 @@
-// Página de prova: um gesto simples (assinar com o dedo) e uma lembrança simples, para ver o fluxo inteiro sem os sites. Fica fora do build.
+// Página de prova: uma lembrança simples e, com ?gesto, um gesto simples (assinar com o dedo), para ver o fluxo inteiro sem os sites. Fica fora do build.
 import { abrirConfirmacao, deveRetomar } from '../../cliente/confirmar.ts';
 import { el } from '../../cliente/comum/dom.ts';
 import './confirmar.prova.css';
@@ -23,8 +23,8 @@ function assinar(palco: HTMLElement, _quem: unknown, fim: AbortSignal) {
 }
 const abrir = () => abrirConfirmacao({
   origem: 'convite',
-  gesto: assinar,
-  lembranca(palco, p) { if (pedido.has('semlembranca')) return; palco.replaceChildren(el('div', { classe: 'prova-lembranca' }, tracado(p.assinatura || 'M10,100L310,100', '0 0 320 200').s, el('p', {}, p.nome))); },
+  ...(pedido.has('gesto') || pedido.has('quebra') ? { gesto: assinar } : {}),
+  lembranca(palco, p) { if (pedido.has('semlembranca')) return; palco.replaceChildren(el('div', { classe: 'prova-lembranca' }, el('p', {}, p.nome))); },
   aoPasso(passo, palco) { if (pedido.has('cena')) palco.replaceChildren(el('p', { classe: 'prova-cena' }, passo)); },
 });
 document.querySelector('#abrir')!.addEventListener('click', abrir);

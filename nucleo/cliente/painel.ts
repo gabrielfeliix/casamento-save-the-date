@@ -65,7 +65,7 @@ function telaEntrar(erro: string) {
   },
     // para o celular guardar a senha com um nome
     el('input', { classe: 'so-leitor', type: 'text', name: 'usuario', autocomplete: 'username', value: 'painel do casamento', readonly: true, tabindex: -1, 'aria-hidden': 'true' }),
-    el('label', { classe: 'campo' }, el('span', {}, 'Senha'), senha, el('small', {}, 'É a mesma da lista de presentes'))), !!erro && el('p', { classe: 'nota' }, erro));
+    el('label', { classe: 'campo' }, el('span', {}, 'Senha'), senha)), !!erro && el('p', { classe: 'nota' }, erro));
 }
 const b = (t: string) => el('b', {}, t);
 function telaFalta(falta: string[]) {

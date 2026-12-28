@@ -1,6 +1,7 @@
 // Os cartões do fim da confirmação, que também formam o lugar da pessoa: quem vai, em que pé está o acerto, o link, a agenda e o recado.
 import { juntarNomes } from '../compartilhado/casamento.js';
-import { andamento, ONDE, REPASSE } from './acerto.ts';
+import { ONDE } from './acerto.ts';
+import { andamento } from './andamento.ts';
 import { comoFalha, mudar, type Presenca } from './api.ts';
 import { guardarNaAgenda } from './comum/agenda.ts';
 import { copiar, responder } from './comum/copiar.ts';
@@ -20,7 +21,7 @@ export function resumoDoLugar(p: Presenca) {
 }
 export function cartaoDoAcerto(p: Presenca) {
   const a = andamento(p);
-  return !!a && el('div', { classe: 'combinado' }, selo({ texto: a.texto, cor: a.cor }), el('p', {}, a.nota), a.cor !== 'bom' && p.acerto !== 'dia' && el('p', {}, REPASSE));
+  return !!a && el('div', { classe: 'combinado' }, selo({ texto: a.texto, cor: a.cor }), el('p', {}, a.nota));
 }
 export function botaoDaAgenda(p: Presenca, classe = 'botao') {
   const b = botao('Colocar na minha agenda', () => { guardarNaAgenda(`O seu lugar: ${enderecoDe(p)}`); responder(b, 'Abra o arquivo que baixou'); }, classe);

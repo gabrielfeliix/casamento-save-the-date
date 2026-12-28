@@ -1,6 +1,6 @@
 .gesto { position: relative; width: 100%; height: 100%; min-height: 0; overflow: clip; overflow-clip-margin: 40px; color: var(--texto); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 /* a folha se desfaz nas beiras: nada de corte seco */
-.gesto-folha { position: absolute; inset: 0; -webkit-mask: radial-gradient(76% var(--ry) at 50% var(--cy), #000 60%, transparent); mask: radial-gradient(76% var(--ry) at 50% var(--cy), #000 60%, transparent); }
+.gesto-folha { position: absolute; inset: 0; --some: radial-gradient(76% var(--ry) at 50% var(--cy), #000 60%, transparent), linear-gradient(transparent, #000 54px); -webkit-mask: var(--some); mask: var(--some); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .gesto-mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .gesto-mundo .folhinha { position: absolute; left: 0; top: 0; width: 700px; height: auto; }
 .gesto-mundo canvas { position: absolute; pointer-events: none; }
@@ -24,9 +24,15 @@
 .gesto-fala.visto { opacity: 1; }
 .gesto-petalas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 46px); mask: linear-gradient(transparent, #000 46px); }
 
-/* ---------- a lembrança ---------- */
-.postal { display: grid; justify-items: center; gap: 16px; width: 100%; }
-.postal canvas { display: block; width: min(76vw, 40svh, 380px); height: auto; border-radius: 3px; rotate: -1.4deg; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 22px 34px -16px rgb(20 4 4 / .8), 0 3px 8px rgb(20 4 4 / .4); animation: postal 1s var(--sai); }
-@keyframes postal { from { opacity: 0; transform: translateY(38px) rotate(5deg); } }
-@media (min-width: 900px) { .postal canvas { width: min(34vw, 58svh, 520px); } }
-@media (prefers-reduced-motion: reduce) { .gesto-dia::before, .postal canvas { animation: none; } }
+/* ---------- os dois na toalha ao lado, só na tela grande ---------- */
+.mesa-cena .eles { position: absolute; left: 50%; bottom: 17%; width: min(24vw, 42svh); translate: -50% 0; animation: chegam .7s var(--sai); }
+.mesa-cena .cena-boneco { position: relative; width: 100%; } .mesa-cena .chao { left: -14%; right: -14%; }
+.mesa-cena .eles-rodizio { width: min(32vw, 56svh); bottom: 20%; } .mesa-cena .eles-pular { width: min(29vw, 50svh); }
+@keyframes chegam { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- a lembrança: o postal no meio da página, quase da largura dela ---------- */
+.postal { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 20px; width: 100%; }
+.postal canvas { display: block; width: calc(100% - 12px); height: auto; border-radius: 3px; rotate: -1deg; box-shadow: 0 20px 30px -14px rgb(var(--sombra) / .75), 0 2px 7px rgb(var(--sombra) / .35); animation: postal 1s var(--sai); }
+.postal .botao { width: 100%; min-height: 58px; font-size: 1.125rem; }
+@keyframes postal { from { opacity: 0; transform: translateY(38px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .gesto-dia::before, .postal canvas, .mesa-cena .eles { animation: none; } }

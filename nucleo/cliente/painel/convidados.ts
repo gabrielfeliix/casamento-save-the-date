@@ -24,7 +24,7 @@ const FILTROS: [string, string, (g: Convidado) => boolean][] = [
   ['save-the-date', 'Pelo Save the Date', (g) => !!g.noSaveTheDate],
   ['convite', 'Pelo convite', (g) => !!g.noConvite],
   ['nos', 'Anotados por nós', (g) => !g.noSaveTheDate && !g.noConvite],
-  ['recado', 'Deixaram recado', (g) => !!g.recado || !!g.assinatura],
+  ['recado', 'Deixaram recado', (g) => !!g.recado],
   ['teste', 'Testes', (g) => g.teste],
 ];
 /** Estes aparecem sempre; os outros, só quando têm alguém. */

@@ -1,5 +1,5 @@
 .prova { min-height: 100vh; display: grid; place-items: center; }
 .prova-gesto { min-height: 0; padding: 0 22px 16px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; justify-items: center; }
 .prova-traco { display: block; width: 100%; height: 100%; max-width: 480px; background: #fffdf9; touch-action: none; } .prova-traco path { fill: none; stroke: #5C2020; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.prova-lembranca { width: min(100%, 300px); padding: 12px; background: #fffdf9; color: #5C2020; text-align: center; } .prova-lembranca svg { height: 120px; }
-.prova-cena { color: #f1e7dd; padding: 70px 20px; }
+.prova-lembranca { width: 100%; aspect-ratio: 4 / 5; display: grid; place-items: center; background: #fffdf9; color: #5C2020; text-align: center; }
+.prova-cena { color: #f1e7dd; padding: 170px 40px; }

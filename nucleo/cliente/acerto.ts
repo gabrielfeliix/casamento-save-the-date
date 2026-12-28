@@ -1,12 +1,13 @@
-// O acerto do rodízio: a conta escrita, como a pessoa prefere passar o valor, o mês, o Pix e o cartão. Serve à confirmação e ao lugar da pessoa.
+// O acerto do rodízio: a conta escrita, pagar agora ou depois, o mês, o Pix e o cartão. Serve à confirmação e ao lugar da pessoa.
 import { CASAMENTO, hoje, juntarNomes, mesesParaAcertar, nomeDoMes, quantasPessoas } from '../compartilhado/casamento.js';
+import { aCobrar, faltaAcertar } from './andamento.ts';
 import { acertar, acompanhar, avisei, buscarCasamento, comoFalha, pagar, verPresenca, type Casamento, type Conta, type Falha, type Presenca, type Quantos } from './api.ts';
 import { copiar, responder } from './comum/copiar.ts';
 import { comTaxa, deCentavos, deCentavosExato } from './comum/dinheiro.ts';
 import { el, ICONE } from './comum/dom.ts';
 import { esperar } from './comum/esperar.ts';
 import { qr } from './comum/qr.ts';
-import { selo, type Cor } from './comum/selo.ts';
+import { selo } from './comum/selo.ts';
 import { telaQueBusca, type Fluxo, type Tela } from './fluxo.ts';
 
 export interface Contexto {
@@ -19,12 +20,7 @@ export interface Contexto {
   combinado(p: Presenca): void;
 }
 
-export const REPASSE = 'Todo esse valor é repassado ao restaurante. A gente não fica com nada.';
 const dia = (d: string) => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
-/** O que uma cobrança pediria agora: não conta o Pix que a pessoa já avisou e a gente ainda vai conferir. */
-const aCobrar = (c: Conta) => c.cobrar ?? c.falta;
-export const faltaAcertar = (p: Presenca) => p.resposta === 'vou' && aCobrar(p.conta) > 0;
-
 /** "2 adultos × R$ 119" e "1 criança × R$ 60". */
 function linhas({ adultos, criancas }: Quantos, c: Casamento): [string, number][] {
   const l: [string, number][] = [];
@@ -45,22 +41,6 @@ export function contaEscrita({ conta }: Pick<Presenca, 'conta'>, c: Casamento) {
 }
 /** A conta numa frase, para as telas de pagar. */
 const emFrase = (c: Casamento, conta: Conta) => { const l = linhas(conta.pago > 0 && conta.faltam ? conta.faltam : conta, c); return l.reduce((s, [, v]) => s + v, 0) === aCobrar(conta) ? juntarNomes(l.map(([t]) => t)) : ''; };
-
-/** Em que pé está o acerto, do ponto de vista de quem vai. Enquanto houver valor a passar, a nota diz para onde ele vai. */
-export function andamento(p: Presenca): { texto: string; nota: string; cor: Cor } | null {
-  const { conta, pagamento, acerto, mes } = p;
-  if (p.resposta !== 'vou' || !conta.total) return null;
-  // saiu gente depois de pagar: o que passou a mais não é do restaurante
-  const aMais = conta.pago - conta.total;
-  if (!conta.falta) return { texto: 'Rodízio acertado', cor: 'bom', nota: aMais > 0 ? `Recebemos ${deCentavos(conta.pago)}. ${deCentavos(conta.total)} vão para o restaurante, e a gente combina com você a devolução de ${deCentavos(aMais)}.`
-    : pagamento?.direto ? 'O valor já está com o restaurante. Obrigado.' : `Recebemos ${deCentavos(conta.pago || conta.total)} e vamos repassar tudo ao restaurante. Obrigado.` };
-  if (pagamento?.estado === 'avisado') return { texto: `Pix de ${deCentavos(pagamento.total)} a caminho`, nota: 'A gente confere na conta e marca aqui. Você não precisa fazer mais nada.', cor: 'espera' };
-  if (pagamento?.espera) return { texto: 'Pagamento em análise', nota: 'A operadora está conferindo e a gente marca aqui quando entrar. Não pague de novo.', cor: 'espera' };
-  const quanto = deCentavos(conta.falta);
-  if (acerto === 'depois') return { texto: mes ? `${quanto} em ${nomeDoMes(mes)}` : `${quanto} para passar depois`, nota: 'A gente chama você no WhatsApp quando chegar a hora.', cor: 'espera' };
-  if (acerto === 'dia') return { texto: `${quanto} no dia, no restaurante`, nota: 'Você paga direto ao restaurante, no dia do casamento. Nada passa pela gente.', cor: 'espera' };
-  return { texto: acerto ? `Falta passar ${quanto}` : `Falta combinar ${quanto}`, nota: conta.pago ? `Já recebemos ${deCentavos(conta.pago)}. O que falta é de quem entrou depois.` : 'Passe agora ou escolha o que fica melhor para você.', cor: 'parado' };
-}
 
 const aviso = (texto = '') => el('p', { classe: 'folha-falha', role: 'alert' }, texto);
 /** O valor mudou, ou uma forma saiu do ar: busca tudo de novo e recomeça o acerto com a explicação na tela. */
@@ -90,20 +70,18 @@ export function telaAcerto(ctx: Contexto, recado = '', titulo = 'O acerto do rod
       corpo: [
         !!ctx.guardado && el('p', { classe: 'guardado' }, selo({ texto: ctx.guardado, cor: 'bom' })),
         el('h2', { classe: 'tela-titulo' }, titulo),
-        el('p', { classe: 'tela-nota' }, 'O casamento é por adesão: cada convidado paga o próprio rodízio'),
         !!dito && erro,
         contaEscrita(p, c),
-        el('p', { classe: 'repasse' }, REPASSE),
         el('div', { classe: 'escolhas', role: 'group', 'aria-label': 'Como fica melhor para você' },
-          el('p', { classe: 'legenda' }, 'Como fica melhor para você?'),
+          el('p', { classe: 'pergunta' }, 'Como fica melhor para você?'),
           agora && escolher(c.pix ? ICONE.pix() : ICONE.cartao(), 'Pagar agora', c.pix && c.cartao ? 'Por Pix ou cartão' : c.pix ? 'Por Pix, aqui mesmo' : 'Por cartão, no Mercado Pago', async () => {
             // o servidor anota a escolha junto com a cobrança: quem desistir no meio não perde o mês que já tinha combinado
             if (c.pix) await abrirPix(ctx, visto); else fluxo.ir(telaCartao(ctx));
           }),
-          c.formas.depois && escolher(ICONE.calendario(), 'Passar o valor depois', 'Você escolhe o mês e a gente chama no WhatsApp', async () => { fluxo.ir(telaMes(ctx)); }),
+          agora && c.formas.depois && el('p', { classe: 'ou' }, 'ou'),
+          c.formas.depois && escolher(ICONE.calendario(), 'Pagar depois', 'Você escolhe o mês e a gente chama no WhatsApp', async () => { fluxo.ir(telaMes(ctx)); }),
           c.formas.dia && escolher(ICONE.prato(), 'Pagar no dia', 'Direto no restaurante, no dia do casamento', async () => { ctx.combinado(await acertar(p.codigo, 'dia')); })),
         !dito && erro,
-        c.formas.depois && el('p', { classe: 'tela-miudo' }, `${deCentavos(c.valor)} por pessoa é o valor de hoje. Quem passa depois paga o valor do dia em que pagar, que o restaurante pode reajustar.`),
       ],
     };
   } };
@@ -124,10 +102,9 @@ export function telaMes(ctx: Contexto): Tela {
       corpo: [
         el('h2', { classe: 'tela-titulo' }, 'Em que mês fica bom?'),
         el('p', { classe: 'tela-nota' }, `Quando chegar o mês, a gente chama você no WhatsApp para combinar ${deCentavos(aCobrar(p.conta))}.${c.prazo ? ` O valor precisa chegar até ${dia(c.prazo)}.` : ''}`),
-        el('div', { classe: 'meses', role: 'radiogroup', 'aria-label': 'Mês para passar o valor' }, ...meses.map((m) => el('label', { classe: 'mes' },
+        el('div', { classe: 'meses', role: 'radiogroup', 'aria-label': 'Mês para pagar' }, ...meses.map((m) => el('label', { classe: 'mes' },
           el('input', { type: 'radio', name: 'mes', value: m, checked: m === escolhido, 'aria-label': nomeDoMes(m), change: () => { escolhido = m; erro.textContent = ''; botao.textContent = rotulo(); } }),
           el('span', {}, nomeDoMes(m).replace(/ de \d+$/, ''), el('small', {}, m.slice(0, 4)))))),
-        el('p', { classe: 'tela-miudo' }, `${REPASSE} Hoje são ${deCentavos(c.valor)} por pessoa, e o restaurante pode reajustar.`),
       ],
       pe: [erro, botao],
     };
@@ -184,7 +161,7 @@ export function telaPix(ctx: Contexto): Tela {
     return {
       corpo: [
         el('h2', { classe: 'tela-titulo tela-titulo-valor' }, 'Pix de ', el('span', {}, deCentavosExato(g.total))),
-        el('p', { classe: 'tela-nota' }, `${frase ? `${frase}. ` : ''}${REPASSE}`),
+        !!frase && el('p', { classe: 'tela-nota' }, frase),
         qr(codigo),
         el('p', { classe: 'tela-miudo tela-meio-certo' }, 'Copie o código e, no aplicativo do seu banco, escolha Pix copia e cola'),
         texto,
@@ -211,8 +188,7 @@ function telaCartao(ctx: Contexto): Tela {
     return {
       corpo: [
         el('h2', { classe: 'tela-titulo tela-titulo-valor' }, 'Cartão, ', el('span', {}, deCentavosExato(total))),
-        el('p', { classe: 'tela-nota' }, `${frase ? `${frase} = ${deCentavos(valor)}. ` : ''}${total > valor ? `Com a taxa do cartão, ${deCentavosExato(total)}.` : ''}`),
-        el('p', { classe: 'repasse' }, total > valor ? 'A taxa é da operadora do cartão. O valor do rodízio é repassado inteiro ao restaurante, e a gente não fica com nada.' : REPASSE),
+        el('p', { classe: 'tela-nota' }, `${frase ? `${frase} = ` : 'O rodízio é '}${deCentavos(valor)}.${total > valor ? ` Os outros ${deCentavosExato(total - valor)} são a taxa da operadora do cartão.` : ''}`),
         el('p', { classe: 'tela-nota' }, 'Você paga na página segura do Mercado Pago e depois volta para cá.'),
       ],
       pe: [erro, b, c.pix && el('button', { classe: 'ligacao', type: 'button', click: (e: MouseEvent) => { const l = e.currentTarget as HTMLButtonElement; void esperar(l, async () => { try { await abrirPix(ctx, valor, true); } catch (x) { await refazer(ctx, comoFalha(x), erro); } }); } }, 'Prefiro pagar com Pix')],

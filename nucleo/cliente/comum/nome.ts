@@ -9,3 +9,5 @@ export function arrumarNome(nome: string) {
   if (n !== n.toLocaleLowerCase('pt-BR') && n !== n.toLocaleUpperCase('pt-BR')) return n;
   return n.toLocaleLowerCase('pt-BR').split(' ').map((p, i) => (i && MIUDAS.test(p) ? p : p.charAt(0).toLocaleUpperCase('pt-BR') + p.slice(1))).join(' ');
 }
+/** A primeira letra do nome, para o selo de cada um. Vazia enquanto não há nome. */
+export const inicialDe = (nome: string) => (nome.match(/\p{L}/u)?.[0] ?? '').toLocaleUpperCase('pt-BR');

@@ -1,6 +1,7 @@
 // A lembrança: um postal pintado com o beijo, a folha de outubro com o coração costurado no dia 9 e o nome de quem vai.
 import './gesto.css';
 import { el } from './comum/dom.ts';
+import { assinar, trazerPena } from '../nucleo/cliente/comum/pena.ts';
 import { ALTA, COL, CORACAO_A_MAO, LARGA, LIN, lugarDoDia, NOVE, TOPO } from './folhinha.ts';
 
 export interface Pessoa { nome: string; crianca: boolean }
@@ -16,18 +17,16 @@ export function quemVai(p: PresencaFeita) {
 
 export async function pintarPostal(p: PresencaFeita): Promise<HTMLCanvasElement> {
   const tela = el('canvas', { width: L, height: A, role: 'img', 'aria-label': `Postal com o beijo dos dois pintado, a folha de outubro com um coração no dia 9 e a frase: ${quemVai(p)}` }), g = tela.getContext('2d')!;
-  const [fundo] = await Promise.all([arte('/arte/postal.webp'), ...['500 20px "Bodoni Moda Variable"', '700 20px "Bodoni Moda Variable"', '600 20px "Quicksand Variable"'].map((f) => document.fonts.load(f))]);
+  const frase = quemVai(p), [fundo] = await Promise.all([arte('/arte/postal.webp'), trazerPena(frase), ...['500 20px "Bodoni Moda Variable"', '700 20px "Bodoni Moda Variable"', '600 20px "Quicksand Variable"'].map((f) => document.fonts.load(f))]);
   g.drawImage(fundo, 0, 0, L, A);
   // a Bodoni afina os traços conforme o corpo: escrita pequena e ampliada, os fios finos não somem no postal
   const BASE = 20, corpo = '"Quicksand Variable", sans-serif';
   const escrever = (t: string, x: number, y: number, px: number, { peso = 500, letra = '"Bodoni Moda Variable", Didot, Georgia, serif', meio = 'center' as CanvasTextAlign, solto = 0, cor = ESCURO } = {}) => {
     const k = px / BASE; g.save(); g.translate(x + solto / 2, y); g.scale(k, k); g.font = `${peso} ${BASE}px ${letra}`; g.fillStyle = cor; g.textAlign = meio; if ('letterSpacing' in g) g.letterSpacing = `${solto / k}px`; g.fillText(t, 0, 0); g.restore();
   };
-  const largura = (t: string, px: number) => { g.font = `500 ${BASE}px "Bodoni Moda Variable", Didot, Georgia, serif`; return g.measureText(t).width * px / BASE; };
   escrever('GABRIEL e DAYSEANNE'.replace(' e ', '  e  '), L / 2, 104, 33, { solto: 7 });
-  // o nome cresce até onde cabe
-  const frase = quemVai(p); const px = Math.max(64, Math.min(176, 176 * (L - 150) / largura(frase, 176)));
-  escrever(frase, L / 2, 224 + px * 0.34, px);
+  // quem vai, escrito à pena, até onde cabe
+  assinar(g, frase, { x: L / 2, y: 262, largura: L - 210, maior: 178, menor: 0, cor: '#5a1b1d' });
 
   // a folhinha, no marfim de baixo
   const k = 0.55;

@@ -50,7 +50,7 @@ export function gesto(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[
     const e = longe + (perto - longe) * macio(zoom), b = 1 + treme;
     mundo.style.transform = `translate(${(cx - X * e * b).toFixed(2)}px,${(cy - Y * e * b).toFixed(2)}px) scale(${(e * b).toFixed(4)})`;
   }
-  const posar = (i: number) => { if (i !== pose) { pose = i; dois.quadro(i); } };
+  const posar = (i: number) => { if (i !== pose) { pose = i; void dois.ir(i); } };
   function costurarAte() {
     const l = p * costura.total;
     costura.ate(l);
@@ -94,7 +94,7 @@ export function gesto(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[
       cena.classList.remove('segurando');
       await new Promise((ok) => setTimeout(ok, 130));
       const encher = pintura?.encher(0.9) ?? no0();
-      setTimeout(() => { cena.classList.add('gesto-cheio'); void saltam.tocar(9, [1, 1, 2, 3, 3, 2, 4, 1, 2, 3, 3, 2, 4, 5, 5, 5, 5], 1); treme = quieto() ? 0 : 0.07; chover(); }, 520);
+      setTimeout(() => { cena.classList.add('gesto-cheio'); void saltam.roteiro([[1, 60], [2, 0], [3, 70], [4, 40], [3, 70], [4, 40], [3, 70], [4, 60], [5, 3000]], 1, 30); treme = quieto() ? 0 : 0.07; chover(); }, 520);
       await encher;
       await new Promise((ok) => setTimeout(ok, quieto() ? 900 : 2100));
       if (!fim.aborted) { largar(); pronto({}); }
