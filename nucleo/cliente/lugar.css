@@ -1,0 +1,36 @@
+/* O lugar da pessoa: a mesma toalha da confirmação, agora numa página que rola. */
+.lugar-pagina { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--papel); }
+.lugar-pagina .mesa { min-height: 190px; }
+.lugar-corpo { width: 100%; max-width: 504px; margin: 0 auto; padding: 38px 22px max(44px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.lugar-corpo .botao { width: 100%; min-height: 58px; font-size: 1.125rem; }
+.lugar-corpo > .ligacao, .lugar-parte > .ligacao { justify-self: center; }
+.lugar-corpo .tela-titulo { outline: none; }
+.lugar-corpo .lugar-titulo { font-size: 2.375rem; }
+.lugar-parte { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 34px; margin-top: 16px; background: linear-gradient(90deg, var(--rosa) 0 8px, transparent 8px 14px) center top / 14px 1.5px repeat-x; }
+
+/* a pergunta que importa vem escrita num marcador de lugar, e o sim amarra o laço nele */
+.de-pe { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; margin-top: 14px; padding: 30px 24px 26px; border-radius: 2px 2px 5px 5px; background: linear-gradient(rgb(255 253 249 / .84), rgb(250 243 233 / .74)), var(--linho) center / 240px; box-shadow: inset 0 1px 0 #fffefb, 0 16px 26px -16px rgb(var(--sombra) / .75), 0 2px 5px rgb(var(--sombra) / .2); }
+.de-pe::before { content: ""; position: absolute; left: 1.2%; right: 1.2%; top: -7px; height: 8px; background: linear-gradient(#c9b59f, #e4d5c3); clip-path: polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%); }
+.de-pe::after { content: ""; position: absolute; inset: 7px; border: 1.3px dashed rgb(150 100 89 / .5); border-radius: 3px; pointer-events: none; }
+.de-pe > * { position: relative; z-index: 1; } .de-pe .botao { margin-top: 4px; }
+.de-pe .lugar-laco { position: absolute; z-index: 2; top: -20px; width: 78px; }
+.de-pe-sim { padding-top: 48px; } .de-pe-sim .lugar-laco { opacity: 1; scale: 1; animation: amarra .7s var(--sai); }
+@keyframes amarra { from { opacity: 0; scale: 1.8; } }
+
+.assinatura { justify-self: center; width: min(100%, 260px); margin: 14px 0 0; text-align: center; }
+.assinatura svg { display: block; width: 100%; height: auto; max-height: 130px; } .assinatura path { fill: none; stroke: var(--vinho); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.assinatura figcaption { margin-top: 8px; font-size: 1rem; color: var(--texto-2); }
+.lugar-corpo .lugar-desistir { margin-top: 10px; font-weight: 600; color: var(--texto-2); }
+.lugar-fim { justify-self: center; width: 74px; height: auto; margin: 0 auto 40px; opacity: .8; }
+
+/* só um recado: ainda não há lugar na mesa */
+.lugar-so .lugar-corpo { padding-top: 56px; } .lugar-so .lugar-fim { display: none; } .lugar-so .escolhas { gap: 12px; }
+.lugar-noivos { font: 400 clamp(2.375rem, 10.5vw, 3.25rem)/1.15 var(--letra-titulo); color: var(--marfim); text-align: center; text-shadow: 0 2px 5px rgb(30 6 6 / .6); } .lugar-noivos + .mesa-data { display: block; margin-top: 8px; }
+
+@media (min-width: 640px) and (orientation: landscape) {
+  .lugar-pagina { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: start; }
+  .lugar-pagina .fluxo-mesa { position: sticky; top: 0; height: 100vh; }
+  .lugar-corpo { padding-top: clamp(38px, 9vh, 84px); }
+  .lugar-coluna { min-height: 100vh; display: grid; align-content: center; }
+}
+@media (min-width: 1000px) { .lugar-corpo { max-width: 524px; } .lugar-corpo .lugar-titulo { font-size: 2.875rem; } }

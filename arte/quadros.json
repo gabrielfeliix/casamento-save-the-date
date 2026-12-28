@@ -1,0 +1,154 @@
+{
+ "andar": {
+  "grade": [
+   3,
+   2
+  ],
+  "prende": [
+   0.0,
+   0.5
+  ],
+  "q": 78
+ },
+ "pintar": {
+  "grade": [
+   3,
+   2
+  ],
+  "prende": [
+   0.0,
+   1.0
+  ],
+  "altura": 540,
+  "q": 78
+ },
+ "rodar": {
+  "grade": [
+   3,
+   2
+  ],
+  "q": 78
+ },
+ "cavalinho": {
+  "grade": [
+   3,
+   2
+  ],
+  "prende": [
+   0.0,
+   0.5
+  ],
+  "voa": [
+   2,
+   3
+  ],
+  "q": 78
+ },
+ "pular": {
+  "grade": [
+   3,
+   2
+  ],
+  "voa": [
+   2,
+   3
+  ],
+  "prende": [
+   0.2,
+   0.8
+  ],
+  "altura": 560,
+  "q": 78
+ },
+ "filme": {
+  "grade": [
+   2,
+   2
+  ],
+  "prende": [
+   0.88,
+   1.0
+  ],
+  "eixo": "meio",
+  "altura": 560,
+  "q": 78
+ },
+ "rodizio": {
+  "grade": [
+   2,
+   2
+  ],
+  "prende": [
+   0.85,
+   1.0
+  ],
+  "eixo": "meio",
+  "altura": 560,
+  "q": 78
+ },
+ "torcer": {
+  "grade": [
+   3,
+   2
+  ],
+  "fino": [
+   0.02,
+   0.4
+  ],
+  "q": 78
+ },
+ "acenar": {
+  "grade": [
+   3,
+   2
+  ],
+  "fino": [
+   0.02,
+   0.45
+  ],
+  "q": 78
+ },
+ "parados": {
+  "grade": [
+   3,
+   2
+  ],
+  "fino": [
+   0.02,
+   0.45
+  ],
+  "q": 78
+ },
+ "retratoele": {
+  "grade": [
+   4,
+   1
+  ],
+  "voa": [
+   2
+  ],
+  "prende": [
+   0.93,
+   1.0
+  ],
+  "altura": 860,
+  "q": 84,
+  "maximo": 1.0
+ },
+ "retratoela": {
+  "grade": [
+   4,
+   1
+  ],
+  "voa": [
+   2
+  ],
+  "prende": [
+   0.93,
+   1.0
+  ],
+  "altura": 860,
+  "q": 84,
+  "maximo": 1.0
+ }
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/src/estilo.css"></head>
+<body><section class="abertura"><canvas class="abertura-tela"></canvas><div class="letreiro"></div></section>
+<script type="module">
+import { montarPintura } from '/src/cena/pintura.ts';
+import { montarLetreiro } from '/src/letras.ts';
+const q = new URLSearchParams(location.search);
+if (q.has('letras')) montarLetreiro(document.querySelector('.letreiro'));
+window.cena = await montarPintura(document.querySelector('canvas'), { pintada: q.has('pintada'), enquadrar: q.has('postal') ? (W, H) => { const h = 1000, w = 750; return { quadro: { x: W * .5 - w * .72, y: H * .690 - h * .735, w: w * 1.42, h: h * 1.42 * .72 }, beirada: [H * .645, H * .69, .5, H * .03] }; } : undefined });
+</script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"></head><body>
+<script type="module">
+// Assa com o pincel do site as bordas e o relevo que as outras cenas usam por cima de foto e filme.
+import { abrirGL, grade, programas, usar } from '/src/cena/gl.ts';
+import { criarPincel, percorrer, SEM_BEIRADA } from '/src/cena/pincel.ts';
+const VS = `in vec2 aUv; out vec2 vUv; void main(){ vUv = aUv; gl_Position = vec4(aUv.x * 2. - 1., 1. - aUv.y * 2., 0., 1.); }`;
+const FS = `in vec2 vUv; out vec4 cor; uniform sampler2D uAltura, uRumo; uniform vec2 uPasso; uniform float uModo, uGanho;
+void main(){
+  vec4 A = texture(uAltura, vUv); float tem = smoothstep(.16, .62, A.a);
+  vec2 e = uPasso * 1.15;
+  vec2 g = vec2(texture(uAltura, vUv - vec2(e.x, 0.)).r - texture(uAltura, vUv + vec2(e.x, 0.)).r, texture(uAltura, vUv - vec2(0., e.y)).r - texture(uAltura, vUv + vec2(0., e.y)).r);
+  vec3 L = normalize(vec3(-.62, -.52, .62)), n = normalize(vec3(clamp(g * uGanho, -1.6, 1.6), 1.));
+  float d = dot(n, L) - L.z, br = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 22.);
+  if (uModo < .5) { cor = vec4(vec3(0.), 1.) * 0. + vec4(tem); return; }
+  // claro e sombra como tinta transparente: dispensa modo de mistura
+  float claro = clamp(max(d, 0.) * .95 + br * .22 - .05, 0., .62), escuro = clamp(max(-d, 0.) * .85, 0., .5);
+  vec3 c = d > 0. ? vec3(1., .96, .89) * claro : vec3(.24, .09, .075) * escuro; float a = d > 0. ? claro : escuro;
+  cor = vec4(c, a) * tem;
+}`;
+let semente = 7; const sorte = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+window.assar = async (W, H, modo, pinceladas, beirada = SEM_BEIRADA, ganho = 5) => {
+  const tela = document.createElement('canvas'); tela.width = W; tela.height = H;
+  const gl = tela.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  const pincel = await criarPincel(gl), { p } = await programas(gl, { p: [VS, FS] }), malha = grade(gl, 1, 1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  pincel.medir(W, H, 1, beirada);
+  for (const { caminho, largura, seco } of pinceladas) percorrer(pincel.pincelada({ largura, seco }), caminho, W, H).ate(1);
+  pincel.descarregar();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND);
+  usar(gl, p, { uAltura: pincel.altura, uRumo: pincel.rumo, uPasso: pincel.passo, uModo: modo === 'mascara' ? 0 : 1, uGanho: ganho });
+  malha.desenhar();
+  return tela.toDataURL('image/png');
+};
+/** Pinceladas deitadas, uma embaixo da outra, com as pontas em alturas diferentes. */
+window.deitadas = (n, de, ate, topo, base, vai = 1.6, seco = .05, s = 7) => { semente = s; return Array.from({ length: n }, (_, i) => { const y = topo + (base - topo) * (n > 1 ? i / (n - 1) : 0), a = de + (sorte() - .5) * .05, b = ate + (sorte() - .5) * .05, o = (sorte() - .5) * .03, c = [a, y + o, a + (b - a) * .33, y - o * .8, a + (b - a) * .68, y + o * .7, b, y - o]; return { caminho: i % 2 ? [c[6], c[7], c[4], c[5], c[2], c[3], c[0], c[1]] : c, largura: 0, seco, vai }; }); };
+window.pronto = true;
+</script></body></html>

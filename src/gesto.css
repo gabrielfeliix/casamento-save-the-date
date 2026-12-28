@@ -1,0 +1,32 @@
+.gesto { position: relative; width: 100%; height: 100%; min-height: 0; overflow: clip; overflow-clip-margin: 40px; color: var(--texto); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* a folha se desfaz nas beiras: nada de corte seco */
+.gesto-folha { position: absolute; inset: 0; -webkit-mask: radial-gradient(76% var(--ry) at 50% var(--cy), #000 60%, transparent); mask: radial-gradient(76% var(--ry) at 50% var(--cy), #000 60%, transparent); }
+.gesto-mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.gesto-mundo .folhinha { position: absolute; left: 0; top: 0; width: 700px; height: auto; }
+.gesto-mundo canvas { position: absolute; pointer-events: none; }
+.gesto-pontos { stroke: #7a2423; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.gesto-guia { fill: none; stroke: rgb(119 72 64 / .5); stroke-width: 1.5; stroke-dasharray: .1 5.4; stroke-linecap: round; transition: opacity .4s; }
+.gesto-linha { fill: none; stroke: #8d2a2c; stroke-width: 1.7; stroke-linecap: round; }
+.gesto-nove { position: absolute; left: 0; top: 0; width: 700px; height: auto; overflow: visible; fill: var(--algodao); font: 700 46px var(--bodoni); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.gesto-cheio .gesto-nove { opacity: 1; }
+.gesto-dia { position: absolute; z-index: 2; border: 0; padding: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.gesto-dia:focus-visible { outline: 2.5px dashed var(--vinho); outline-offset: -4px; }
+/* o convite do toque: um pulso de linha no lugar do dedo */
+.gesto-dia::before { content: ""; position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(closest-side, rgb(150 60 55 / .34), rgb(150 60 55 / .10) 70%, transparent); animation: gesto-pulso 1.9s ease-in-out infinite; transition: opacity .3s; }
+.segurando .gesto-dia::before, .gesto-cheio .gesto-dia::before { opacity: 0; }
+@keyframes gesto-pulso { 0%, 100% { transform: scale(.82); opacity: .55; } 50% { transform: scale(1.18); opacity: 1; } }
+.gesto-dois { position: absolute; z-index: 1; left: 0; right: 0; bottom: 10px; display: grid; justify-items: center; pointer-events: none; }
+.gesto-dois > div { position: relative; height: var(--alto); }
+.gesto-dois .cena-boneco { position: absolute; left: 50%; bottom: 0; height: 100%; translate: calc(var(--ancora) * -1) 0; }
+.gesto-dois .chao { left: -72px; right: -72px; }
+.gesto-dois .pula { visibility: hidden; height: 107.7%; } .gesto-cheio .pula { visibility: visible; } .gesto-cheio .torce { visibility: hidden; }
+.gesto-fala { position: absolute; z-index: 3; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 7px 18px 9px; border-radius: 4px; background: #f8f1e8; box-shadow: 0 6px 14px -8px rgb(60 20 18 / .5); text-align: center; font: italic 700 1.4375rem/1.2 var(--letra-data); color: #551a1b; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.gesto-fala.visto { opacity: 1; }
+.gesto-petalas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 46px); mask: linear-gradient(transparent, #000 46px); }
+
+/* ---------- a lembrança ---------- */
+.postal { display: grid; justify-items: center; gap: 16px; width: 100%; }
+.postal canvas { display: block; width: min(76vw, 40svh, 380px); height: auto; border-radius: 3px; rotate: -1.4deg; box-shadow: 0 1px 0 rgb(255 255 255 / .5) inset, 0 22px 34px -16px rgb(20 4 4 / .8), 0 3px 8px rgb(20 4 4 / .4); animation: postal 1s var(--sai); }
+@keyframes postal { from { opacity: 0; transform: translateY(38px) rotate(5deg); } }
+@media (min-width: 900px) { .postal canvas { width: min(34vw, 58svh, 520px); } }
+@media (prefers-reduced-motion: reduce) { .gesto-dia::before, .postal canvas { animation: none; } }

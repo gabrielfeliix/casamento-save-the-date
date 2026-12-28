@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+# arquivo de agenda: o padrão pede fim de linha do Windows
+*.ics -text

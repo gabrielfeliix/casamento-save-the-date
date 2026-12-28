@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prova do gesto</title>
+<style>.prova{height:100svh;display:grid;grid-template-rows:20svh auto minmax(0,1fr);background:#F1E7DD}.mesa{background:var(--linho-vinho)}.prova h2{padding:20px 22px 6px;text-align:center;font:500 1.7rem/1.15 var(--bodoni)}.palco{display:grid;min-height:0;position:relative}.toalha{min-height:100svh;padding:40px 0;display:grid;place-items:center;background:var(--linho-vinho) center/340px}</style></head>
+<body><div class="prova"><div class="mesa"></div><h2>Segure o dia 9 até o coração fechar</h2><div class="palco"></div></div>
+<script type="module">
+// Prova do gesto e do postal sem depender da confirmação: ?postal mostra só a lembrança, ?nomes=Ana,João troca quem vai
+import '/src/estilo.css'; import '/src/cenas.css';
+import { gesto } from '/src/gesto.ts'; import { lembranca } from '/src/lembranca.ts';
+const q = new URLSearchParams(location.search), nomes = (q.get('nomes') ?? 'Marina Costa').split(','), quem = { nome: nomes[0], pessoas: nomes.map((nome) => ({ nome, crianca: false })) }, prova = document.querySelector('.prova'), palco = document.querySelector('.palco');
+const mostrar = async () => { const t = document.createElement('div'); t.className = 'toalha'; prova.replaceWith(t); await lembranca(t, quem); };
+window.cena = 1; window.sair = new AbortController(); window.fez = '';
+if (q.has('postal')) await mostrar(); else gesto(palco, quem, window.sair.signal).then((r) => { window.fez = JSON.stringify(r); if (!q.has('fica')) return mostrar(); }, (e) => { window.fez = e.name; });
+</script></body></html>

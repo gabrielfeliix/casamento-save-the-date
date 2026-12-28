@@ -1,0 +1,109 @@
+{
+ "paleta": "Colours: warm wedding palette of deep wine #5C2020, burgundy #6B312F, dusty rose #966459, sand #BAA48C, beige #D9C7B1, ivory #F1E7DD and small touches of antique gold, with warm natural brown skin tones. No blue, no neon. No text, no letters, no watermark, no checkerboard.",
+ "estilos": {
+  "guache": "Hand painted 2D cartoon illustration for an animated short film and wedding stationery: opaque gouache with visible dry brush grain and small paint ridges, thin irregular burgundy brown pencil outline that breaks here and there, simplified confident shapes, one soft shadow tone, warm light from the upper left. Adult proportions, about five and a half heads tall, slim limbs, expressive hands, small simple facial features. It must read clearly as a cartoon drawing. NOT chibi, NOT baby faced, NOT kawaii, NOT anime, NOT 3D render, NOT photorealistic.",
+  "impasto": "2D cartoon character painted in thick impasto oil with a palette knife, heavy sculpted strokes of paint with tiny real shadows, simplified graphic shapes, no outline, warm raking light from the upper left. Adult proportions, about five and a half heads tall, small simple facial features drawn with a few strokes. It must read clearly as a stylised cartoon. NOT chibi, NOT baby faced, NOT kawaii, NOT anime, NOT photorealistic.",
+  "bordado": "2D cartoon character made as couture textile applique: padded satin, linen and silk pieces with hand stitched edges, fine embroidery for hair and face lines, tiny soft shadows, photographed flat from the front. Adult proportions, about five and a half heads tall, small simple embroidered facial features. It must read clearly as a stylised cartoon. NOT chibi, NOT a plush toy, NOT baby faced, NOT photorealistic.",
+  "boneco": "Stylised 2D cartoon characters for a stop motion animated short, built as flat textile cut outs: simple bold graphic shapes cut from linen, felt and satin, a line of small hand stitches along the edges, hair made of a few thick yarn curls, very soft tiny shadow between the layers, photographed flat from the front. Strong cartoon stylisation: about four and a half heads tall, head clearly oversized, long simple tube limbs without anatomy or muscles, simple mitten like hands with few fingers, small feet. Faces are extremely simple and graphic: two small dark oval stitched eyes, short thick eyebrows, a tiny line nose, a small curved stitched mouth, a soft blush spot; no teeth, no lips, no eyelashes, no realistic shading. Grown up and charming, never childish. NOT realistic, NOT a portrait, NOT chibi, NOT kawaii, NOT a plush toy, NOT anime, NOT 3D.",
+  "traco": "Stylised 2D cartoon characters drawn by an editorial illustrator: loose expressive burgundy brown ink and pencil line with varying thickness, flat gouache colour that does not fill the line perfectly, visible paper grain and dry brush, simple bold graphic shapes. Strong cartoon stylisation: about four and a half heads tall, head clearly oversized, long simple noodle limbs without anatomy or muscles, simple hands, small feet, exaggerated lively poses. Faces are extremely simple and graphic: two small dot eyes, short thick eyebrows, a simple line nose, a small line mouth; no teeth, no lips, no eyelashes, no realistic shading. Grown up, witty and charming, never childish. NOT realistic, NOT a portrait, NOT chibi, NOT kawaii, NOT anime, NOT 3D.",
+  "anima": "Modern 2D animated film character design, polished and appealing: clean rounded shapes, soft cel shading with one shadow tone and a gentle highlight, thin darker brown contour lines, big expressive eyes with a clear sparkle, tiny nose, simple mouth. Stylised cartoon proportions, about three heads tall, large head, small body, simple hands. Obviously a cartoon, zero realism, no anatomy, no skin texture, no photographic light.",
+  "animaadulto": "Modern 2D animated film character design, polished and appealing: clean rounded shapes, soft cel shading with one shadow tone and a gentle highlight, thin darker brown contour lines, big expressive eyes with a clear sparkle, tiny nose, simple mouth. Stylised cartoon proportions, about four heads tall, large head, slim simple body, simple hands, so that they still read as a young adult couple and not as children. Obviously a cartoon, zero realism, no anatomy, no skin texture, no photographic light.",
+  "animapintado": "2D animated film character design with a hand painted storybook finish: clean rounded simple shapes, flat gouache colour with a delicate dry brush grain, one soft shadow tone, thin irregular burgundy brown contour, tiny decorative dashed stitches on the hems of the clothes, big expressive eyes with a clear sparkle, tiny nose, simple mouth. Stylised cartoon proportions, about three and a half heads tall, large head, small simple body, simple hands, still reading as a young adult couple. Obviously a cartoon, zero realism, no anatomy, no skin texture, no photographic light."
+ },
+ "pecas": [
+  {
+   "nome": "estilo-guache",
+   "estilo": "guache",
+   "tamanho": "landscape 2496x1664, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-corpo.jpg",
+    "refs/casal-lado.jpg"
+   ],
+   "prompt": "Character design sheet of an adult Brazilian couple, inspired by the couple in the photos, turned into cartoon characters. HIM: warm tan brown skin, very short dark hair with a faded side, short trimmed full beard, thick eyebrows, relaxed ivory t-shirt, sand coloured chinos rolled at the ankle, barefoot. HER: warm brown skin, long voluminous dark brown spiral curls falling past the shoulders, bright smile, deep wine short sleeve top, wide chocolate brown trousers, barefoot. Two full body poses side by side with generous empty space between them: LEFT, the two standing together facing the viewer, his arm around her, happy and relaxed; RIGHT, the two walking hand in hand to the right, seen from the side, mid step, laughing. Same characters in both poses. Full bodies visible, nothing cropped, no ground, no shadow on the ground."
+  },
+  {
+   "nome": "estilo-impasto",
+   "estilo": "impasto",
+   "tamanho": "landscape 2496x1664, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-corpo.jpg",
+    "refs/casal-lado.jpg"
+   ],
+   "prompt": "Character design sheet of an adult Brazilian couple, inspired by the couple in the photos, turned into cartoon characters. HIM: warm tan brown skin, very short dark hair with a faded side, short trimmed full beard, thick eyebrows, relaxed ivory t-shirt, sand coloured chinos rolled at the ankle, barefoot. HER: warm brown skin, long voluminous dark brown spiral curls falling past the shoulders, bright smile, deep wine short sleeve top, wide chocolate brown trousers, barefoot. Two full body poses side by side with generous empty space between them: LEFT, the two standing together facing the viewer, his arm around her, happy and relaxed; RIGHT, the two walking hand in hand to the right, seen from the side, mid step, laughing. Same characters in both poses. Full bodies visible, nothing cropped, no ground, no shadow on the ground."
+  },
+  {
+   "nome": "estilo-bordado",
+   "estilo": "bordado",
+   "tamanho": "landscape 2496x1664, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-corpo.jpg",
+    "refs/casal-lado.jpg"
+   ],
+   "prompt": "Character design sheet of an adult Brazilian couple, inspired by the couple in the photos, turned into cartoon characters. HIM: warm tan brown skin, very short dark hair with a faded side, short trimmed full beard, thick eyebrows, relaxed ivory t-shirt, sand coloured chinos rolled at the ankle, barefoot. HER: warm brown skin, long voluminous dark brown spiral curls falling past the shoulders, bright smile, deep wine short sleeve top, wide chocolate brown trousers, barefoot. Two full body poses side by side with generous empty space between them: LEFT, the two standing together facing the viewer, his arm around her, happy and relaxed; RIGHT, the two walking hand in hand to the right, seen from the side, mid step, laughing. Same characters in both poses. Full bodies visible, nothing cropped, no ground, no shadow on the ground."
+  },
+  {
+   "nome": "cartoon-boneco",
+   "estilo": "boneco",
+   "tamanho": "landscape 2496x1664 or larger, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-corpo.jpg",
+    "refs/casal-lado.jpg"
+   ],
+   "prompt": "Character design sheet of an adult couple as cartoon characters, loosely inspired by the couple in the photos (hair, beard, skin tone and clothes only, never a portrait). HIM: tan brown skin, very short dark hair as one clean flat shape, short full beard as one clean shape, thick eyebrows, loose ivory t-shirt, sand chinos rolled at the ankle, barefoot. HER: brown skin, a huge cloud of long dark brown spiral curls much wider than her head, deep wine short sleeve top, wide chocolate brown trousers, barefoot. Two full body poses side by side with generous empty space between them: LEFT, standing together facing the viewer, his arm around her; RIGHT, walking hand in hand to the right in side view, mid step, her in front pulling him, both cheerful. Same characters in both poses. Full bodies visible, nothing cropped, no ground, no shadow on the ground."
+  },
+  {
+   "nome": "cartoon-traco",
+   "estilo": "traco",
+   "tamanho": "landscape 2496x1664 or larger, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-corpo.jpg",
+    "refs/casal-lado.jpg"
+   ],
+   "prompt": "Character design sheet of an adult couple as cartoon characters, loosely inspired by the couple in the photos (hair, beard, skin tone and clothes only, never a portrait). HIM: tan brown skin, very short dark hair as one clean flat shape, short full beard as one clean shape, thick eyebrows, loose ivory t-shirt, sand chinos rolled at the ankle, barefoot. HER: brown skin, a huge cloud of long dark brown spiral curls much wider than her head, deep wine short sleeve top, wide chocolate brown trousers, barefoot. Two full body poses side by side with generous empty space between them: LEFT, standing together facing the viewer, his arm around her; RIGHT, walking hand in hand to the right in side view, mid step, her in front pulling him, both cheerful. Same characters in both poses. Full bodies visible, nothing cropped, no ground, no shadow on the ground."
+  },
+  {
+   "nome": "casal-anima",
+   "estilo": "anima",
+   "tamanho": "landscape 2496x1664 or larger, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-lado.jpg",
+    "refs/estilo-pedido.png"
+   ],
+   "prompt": "An adult couple as cartoon characters. The first attached images are photos: use them only for these identifying traits, never as a portrait. HIM: light tan brown skin, very short black hair with a low fade, thick black eyebrows, short full black beard with moustache, friendly half smile, plain white-ivory crew neck t-shirt, sand chinos rolled at the ankle, black round wrist watch, barefoot; a little taller than her. HER: warm brown skin, very long and voluminous dark brown tight spiral curls falling over the shoulders with a tiny half up top knot, thin round gold rimmed glasses, rosy cheeks, small burgundy smile, fitted almost black short sleeve top, small gold pendant necklace, wide leg dark chocolate brown trousers, barefoot. The LAST attached image shows the kind of cartoon finish wanted (big head, big expressive eyes, clean smooth shapes, chunky glossy curls): follow that finish, do not copy that character or her clothes. Character design sheet, three groups with generous empty space between them: LEFT, both standing side by side facing the viewer, holding hands; MIDDLE, both walking hand in hand to the right in side view, mid step; RIGHT, both from behind, sitting on the floor side by side, her head on his shoulder. Exactly the same two characters in the three groups. Full bodies visible, nothing cropped, no ground, no cast shadow."
+  },
+  {
+   "nome": "casal-animaadulto",
+   "estilo": "animaadulto",
+   "tamanho": "landscape 2496x1664 or larger, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-lado.jpg",
+    "refs/estilo-pedido.png"
+   ],
+   "prompt": "An adult couple as cartoon characters. The first attached images are photos: use them only for these identifying traits, never as a portrait. HIM: light tan brown skin, very short black hair with a low fade, thick black eyebrows, short full black beard with moustache, friendly half smile, plain white-ivory crew neck t-shirt, sand chinos rolled at the ankle, black round wrist watch, barefoot; a little taller than her. HER: warm brown skin, very long and voluminous dark brown tight spiral curls falling over the shoulders with a tiny half up top knot, thin round gold rimmed glasses, rosy cheeks, small burgundy smile, fitted almost black short sleeve top, small gold pendant necklace, wide leg dark chocolate brown trousers, barefoot. The LAST attached image shows the kind of cartoon finish wanted (big head, big expressive eyes, clean smooth shapes, chunky glossy curls): follow that finish, do not copy that character or her clothes. Character design sheet, three groups with generous empty space between them: LEFT, both standing side by side facing the viewer, holding hands; MIDDLE, both walking hand in hand to the right in side view, mid step; RIGHT, both from behind, sitting on the floor side by side, her head on his shoulder. Exactly the same two characters in the three groups. Full bodies visible, nothing cropped, no ground, no cast shadow."
+  },
+  {
+   "nome": "casal-animapintado",
+   "estilo": "animapintado",
+   "tamanho": "landscape 2496x1664 or larger, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/casal-rosto.jpg",
+    "refs/casal-lado.jpg",
+    "refs/estilo-pedido.png"
+   ],
+   "prompt": "An adult couple as cartoon characters. The first attached images are photos: use them only for these identifying traits, never as a portrait. HIM: light tan brown skin, very short black hair with a low fade, thick black eyebrows, short full black beard with moustache, friendly half smile, plain white-ivory crew neck t-shirt, sand chinos rolled at the ankle, black round wrist watch, barefoot; a little taller than her. HER: warm brown skin, very long and voluminous dark brown tight spiral curls falling over the shoulders with a tiny half up top knot, thin round gold rimmed glasses, rosy cheeks, small burgundy smile, fitted almost black short sleeve top, small gold pendant necklace, wide leg dark chocolate brown trousers, barefoot. The LAST attached image shows the kind of cartoon finish wanted (big head, big expressive eyes, clean smooth shapes, chunky glossy curls): follow that finish, do not copy that character or her clothes. Character design sheet, three groups with generous empty space between them: LEFT, both standing side by side facing the viewer, holding hands; MIDDLE, both walking hand in hand to the right in side view, mid step; RIGHT, both from behind, sitting on the floor side by side, her head on his shoulder. Exactly the same two characters in the three groups. Full bodies visible, nothing cropped, no ground, no cast shadow."
+  }
+ ]
+}

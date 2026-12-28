@@ -1,0 +1,15 @@
+{
+ "paleta": "Colours exactly as in the attached design sheet: deep wine #5C2020, burgundy #6B312F, dusty rose #966459, sand #BAA48C, beige #D9C7B1, ivory #F1E7DD, small touches of antique gold, warm natural brown skin. No blue, no neon. No text, no letters, no numbers, no watermark.",
+ "estilos": {},
+ "pecas": [
+  {
+   "nome": "corpoele-4",
+   "tamanho": "portrait 1024x1536, 2:3",
+   "transparente": true,
+   "refs": [
+    "refs/corpoele-1.jpg"
+   ],
+   "prompt": "The attached image is one finished cartoon drawing: a groom in a sand coloured suit holding a big ornate wood and gold picture frame in front of his head. Draw EXACTLY the same groom, same suit, wine bow tie, lapel flower, brown shoes, same picture frame with its flat empty ivory panel, same line and same gouache colouring, same proportions, facing the viewer. Change ONLY the pose: he stands firm and masculine like a proud groom, feet planted apart at shoulder width, both legs straight and strong, hips level and centred, NO hip tilt, NO bent knee, no curved waist, broad straight shoulders, jacket falling straight. He takes one small confident step to the side, weight on both feet. His arms tilt the picture frame about eight degrees to the right (its top right corner lower than its top left corner), the body itself stays upright. The frame completely hides his head and neck. The whole figure visible, centred, filling the height of the canvas with a small margin, no ground, no cast shadow."
+  }
+ ]
+}

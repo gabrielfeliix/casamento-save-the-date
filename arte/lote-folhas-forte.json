@@ -1,0 +1,116 @@
+{
+ "paleta": "Keep every colour of IMAGE 1. No text, no letters, no numbers, no watermark.",
+ "estilos": {},
+ "pecas": [
+  {
+   "nome": "andar",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/andar.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "pintar",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/pintar.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "rodar",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/rodar.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "cavalinho",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/cavalinho.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "pular",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/pular.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "torcer",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/torcer.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "acenar",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/acenar.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "parados",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/parados.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 3 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "filme",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/filme.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 2 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "rodizio",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/rodizio.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. The WOMAN stays exactly as she is in IMAGE 1: same size, same slim body, face, hair, glasses, clothes and pose. Every prop stays the same. Keep the exact same grid of 2 columns by 2 rows, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  },
+  {
+   "nome": "corpoele",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/folhas/corpoele.jpg",
+    "refs/modelo-forte.jpg"
+   ],
+   "prompt": "Two images are attached. IMAGE 1 is a finished sprite sheet for a frame by frame cartoon animation. IMAGE 2 is the approved character model sheet with the man's correct body. Redraw IMAGE 1 with ONE single change: in every cell the MAN gets the sturdier athletic body of IMAGE 2: broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso, slightly thicker legs. Strong but natural and friendly, not a bodybuilder, no exaggerated muscles, no belly, no narrow waist, always a masculine firm posture. His height, head size, face, hair fade, beard, expressions, clothes, watch and the pose of every cell stay exactly the same. He holds a big ornate picture frame that hides his head: the four picture frames keep exactly the same size, place, tilt and flat empty ivory panel. Keep the exact same grid of 4 columns by 1 row, the same number of cells, the same drawing in each cell at the same position and the same scale, the same baseline, and wide empty margins so that nothing touches a neighbouring cell. Same thin burgundy contour, flat gouache colours, dry brush grain and tiny dashed stitches. No grid lines, no ground, no cast shadow, nothing cropped. "
+  }
+ ]
+}

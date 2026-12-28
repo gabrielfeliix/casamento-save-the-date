@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gabriel e Dayseanne//Save the Date//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-2027-10-09@gabriel-e-dayseanne
+DTSTAMP:20261228T120000Z
+DTSTART:20271009T182000Z
+DTEND:20271010T000000Z
+SUMMARY:Casamento de Gabriel e Dayseanne
+LOCATION:Restaurante Tábua de Carne\, Via Costeira Senador
+  Dinarte Medeiros Mariz\, 229\, Parque das Dunas\, Natal\, RN
+DESCRIPTION:Cerimônia às 15h20 e festa no mesmo lugar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Casamento de Gabriel e Dayseanne
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Casamento de Gabriel e Dayseanne
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

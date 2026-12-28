@@ -1,0 +1,24 @@
+{
+ "paleta": "Keep every colour of the attached drawing. No text, no letters, no numbers, no watermark.",
+ "estilos": {},
+ "pecas": [
+  {
+   "nome": "modelo-forte",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "refs/modelo.jpg"
+   ],
+   "prompt": "Redraw the attached finished cartoon drawing with ONE single change: the MAN gets a moderately stronger, sturdier, athletic build, like a man who works out regularly: noticeably broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso and slightly thicker legs. Strong but still natural and friendly: not a bodybuilder, no exaggerated muscles, no belly, no narrow waist. His height, head size, face, hair fade, beard, expression, clothes, watch and pose stay the same; the clothes simply fit the bigger body well. The WOMAN stays EXACTLY the same, same size, same slim body, same face, hair, glasses and clothes. Same layout, same positions, same scale, same line, same gouache colours and grain, same dashed stitches. Nothing cropped, no ground, no cast shadow. "
+  },
+  {
+   "nome": "noivos-forte",
+   "tamanho": "landscape 1536x1024, 3:2",
+   "transparente": true,
+   "refs": [
+    "C:/dev/casamento-convite/arte/refs/noivos.jpg"
+   ],
+   "prompt": "Redraw the attached finished cartoon drawing with ONE single change: the MAN gets a moderately stronger, sturdier, athletic build, like a man who works out regularly: noticeably broader shoulders, fuller chest, thicker neck, thicker upper arms and forearms, a solid straight torso and slightly thicker legs. Strong but still natural and friendly: not a bodybuilder, no exaggerated muscles, no belly, no narrow waist. His height, head size, face, hair fade, beard, expression, clothes, watch and pose stay the same; the clothes simply fit the bigger body well. The WOMAN stays EXACTLY the same, same size, same slim body, same face, hair, glasses and clothes. Same layout, same positions, same scale, same line, same gouache colours and grain, same dashed stitches. Nothing cropped, no ground, no cast shadow. "
+  }
+ ]
+}
