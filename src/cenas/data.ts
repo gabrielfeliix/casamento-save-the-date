@@ -24,6 +24,6 @@ export function data() {
   const dois = boneco(folha.querySelector('.cena-boneco')!, 'rodar');
   // ele pega, gira e devolve ao chão: o abraço do fim dura mais que o giro
   emCena(svg, () => folha.classList.add('marcada'), () => folha.classList.remove('marcada'), 0.6);
-  emCena(dois.el, () => void dois.roteiro([[0, 500], [1, 80], [2, 0], [3, 0], [2, 0], [3, 0], [2, 0], [3, 0], [4, 120], [5, 4200]]), () => { dois.parar(); dois.quadro(0); }, 0.5);
-  if (quieto()) void dois.ir(5);
+  emCena(dois.el, () => void dois.tocar(8, [0, 0, 0, 0, 1, 1, 2, 3, 2, 3, 2, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]), () => { dois.parar(); dois.quadro(0); }, 0.5);
+  if (quieto()) dois.quadro(5);
 }

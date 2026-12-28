@@ -1,4 +1,4 @@
-// A assinatura que as primeiras pessoas fizeram com o dedo, quando o convite pedia uma. Hoje ninguém mais assina: onde existir, ela é desenhada de novo a partir do traço guardado.
+// A assinatura que a pessoa fez com o dedo, desenhada de novo a partir do traço guardado.
 import { assinaturaVale } from '../../compartilhado/casamento.js';
 import { el } from '../comum/dom.ts';
 

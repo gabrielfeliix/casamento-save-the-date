@@ -7,7 +7,7 @@ import { confirmar } from '../confirmacao.ts';
 export function adesao() {
   const dois = boneco(document.querySelector('.adesao .cena-boneco')!, 'rodizio');
   // a piada tem tempo: ele se exibe com o espeto, os dois comem, ela rouba do prato dele, ele descobre
-  emCena(dois.el, () => void dois.roteiro([[0, 1600], [1, 1500], [2, 1900], [3, 2100]]), () => { dois.parar(); dois.quadro(0); }, 0.4);
+  emCena(dois.el, () => void dois.tocar(2.2, [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3]), () => { dois.parar(); dois.quadro(0); }, 0.4);
   void buscarCasamento().then((c) => {
     for (const e of document.querySelectorAll('[data-valor]')) e.textContent = reais(c.valor);
     document.querySelector('.como-acertar')!.textContent = comoAcertar(c.formas);
@@ -18,21 +18,20 @@ export function presenca() {
   const secao = document.querySelector<HTMLElement>('.cena-presenca')!, chegada = secao.querySelector<HTMLElement>('.chegada')!, barra = document.querySelector<HTMLElement>('.barra')!, botoes = [...document.querySelectorAll<HTMLButtonElement>('[data-confirmar]')];
   const correm = boneco(chegada.querySelector('.corre')!, 'cavalinho'), dois = boneco(chegada.querySelector('.torce')!, 'torcer');
   let vez = 0;
-  const torcem = () => void dois.roteiro([[0, 1000], [1, 600], [0, 700], [1, 0], [2, 700], [1, 300], [0, 1100], [1, 900]]);
   // chegam correndo, param na frente do botão e ficam na torcida
   async function chegar() {
     const minha = ++vez;
     if (quieto()) return;
     chegada.classList.add('correndo'); await trazer('cavalinho'); if (minha !== vez) return;
-    correm.girar(1.9);
+    void correm.tocar(12);
     const de = -(chegada.getBoundingClientRect().left + correm.el.offsetWidth * 1.1), a = correm.el.animate([{ transform: `translateX(${de}px)` }, { transform: 'none' }], { duration: Math.min(1700, 700 + -de * 1.1), easing: 'cubic-bezier(.25,.5,.6,1)' });
     await a.finished.catch(() => {}); if (minha !== vez) return;
     correm.parar(); chegada.classList.remove('correndo');
-    torcem();
+    void dois.tocar(3, [0, 0, 0, 1, 1, 0, 0, 2, 2, 1, 0, 0, 0, 1, 1, 1]);
   }
   emCena(chegada, () => void chegar(), () => { vez++; correm.parar(); dois.parar(); dois.quadro(0); }, 0.35);
   for (const b of botoes) {
-    b.addEventListener('pointerenter', () => { if (!chegada.classList.contains('correndo')) void dois.roteiro([[3, 1600]], 1).then(torcem); });
+    b.addEventListener('pointerenter', () => { if (!chegada.classList.contains('correndo')) dois.quadro(3); });
     b.addEventListener('click', () => { const m = minhaPresenca(); if (m) location.href = `/meu?c=${encodeURIComponent(m.codigo)}`; else confirmar(b); });
   }
   /** Quem já confirmou neste aparelho vai direto para o lugar dele. */
@@ -51,5 +50,5 @@ export function presenca() {
 
 export function fim() {
   const dois = boneco(document.querySelector('.despedida .cena-boneco')!, 'acenar');
-  emCena(dois.el, () => void dois.roteiro([[0, 0], [1, 0], [2, 0], [1, 0], [0, 0], [1, 0], [2, 60], [3, 120], [4, 900], [5, 1100]]), () => dois.parar(), 0.5);
+  emCena(dois.el, () => void dois.tocar(5, [0, 1, 2, 1, 0, 4, 0, 1, 2, 1, 0, 0, 0, 3, 3, 0, 0, 0, 5, 5]), () => dois.parar(), 0.5);
 }

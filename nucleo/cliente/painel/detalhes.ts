@@ -124,7 +124,7 @@ async function tirar(g: Convidado) {
 export function abrirConvidado(codigo: string) {
   const g = achar(codigo);
   if (!g) return fecharFolha();
-  const vai = g.resposta === 'vou', { conta } = g, iguais = mesmoNumero(g, agora()), xara = g.teste || iguais.length ? undefined : repetidoEm(g, agora()), assinou = assinatura(g.assinatura || (g.antes.assinatura ?? ''), g.nome);
+  const vai = g.resposta === 'vou', { conta } = g, iguais = mesmoNumero(g, agora()), xara = g.teste || iguais.length ? undefined : repetidoEm(g, agora()), assinou = assinatura(g.assinatura, g.nome);
   const falta = deve(g), podeMarcar = conta.cobrar > 0, fazer = async (acao: string, dados: Record<string, unknown>, feito: string) => { const { erro, aqui } = await agir(acao, { codigo, ...dados }, feito); if (erro) return erro; if (aqui()) abrirConvidado(codigo); };
   const nota = el('textarea', { name: 'nota', rows: 2, maxlength: 1000, placeholder: 'Só vocês dois veem' });
   nota.value = g.nota;

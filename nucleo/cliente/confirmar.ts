@@ -1,16 +1,14 @@
-// A confirmação de presença, igual nos dois sites. Quem confirma diz o nome e quem vem junto, faz o gesto do site, se ele tiver um, e só então combina o rodízio.
+// A confirmação de presença, igual nos dois sites. Quem confirma diz o nome, quem vem junto, faz o gesto do site e só então combina o rodízio.
 import './base.css';
 import './confirmar.css';
 import { juntarNomes, lerWhatsapp } from '../compartilhado/casamento.js';
-import { telaAcerto, type Contexto } from './acerto.ts';
-import { faltaAcertar } from './andamento.ts';
+import { faltaAcertar, telaAcerto, type Contexto } from './acerto.ts';
 import { buscarCasamento, comoFalha, confirmar, esquecerMinha, esquecerRascunho, Falha, guardarMinha, guardarRascunho, lerMinhas, lerRascunho, recusar, verPresenca, type Casamento, type Pessoa, type Presenca, type Rascunho, type Site } from './api.ts';
 import { botaoDaAgenda, botaoGuardarLink, caixaDeRecado, cartaoDoAcerto, guardadoDe, resumoDoLugar } from './cartoes.ts';
 import { el } from './comum/dom.ts';
 import { esperar } from './comum/esperar.ts';
 import { arrumarNome, comoChamar } from './comum/nome.ts';
-import { botao, criarFluxo, telaQueBusca, type Fluxo, type Tela } from './fluxo.ts';
-import { etapas, type Passo } from './passos.ts';
+import { botao, criarFluxo, telaQueBusca, type Fluxo, type Passo, type Tela } from './fluxo.ts';
 import { FALTA_NOME, linhaDoNome, linhaDoWhatsapp, listaDeQuem, nomeVale, reclamarWhatsapp } from './quem.ts';
 
 export type { Pessoa, Presenca };
@@ -22,18 +20,17 @@ export interface Textos {
   nome: string; nomeNota: string;
   whatsapp: string; whatsappNota: string;
   junto: string; juntoNota: string;
-  /** `gestoPasso` é o nome curto dele no caminho lá em cima. */
-  gesto: string; gestoNota: string; gestoPasso: string;
+  gesto: string; gestoNota: string;
   acerto: string;
   pronto: string; prontoNota: string;
   recusar: string; recusarNota: string;
   recusou: string; recusouNota: string;
 }
 const TEXTOS: Textos = {
-  nome: 'Como é o seu nome?', nomeNota: 'É com ele que a gente guarda o seu lugar',
+  nome: 'Como é o seu nome?', nomeNota: 'Ele vai escrito no seu lugar da nossa mesa',
   whatsapp: 'E o seu WhatsApp?', whatsappNota: 'É por ele que a gente fala com você até o dia da festa. Só nós dois vemos.',
-  junto: 'Quem vem com você?', juntoNota: 'Cada nome é um lugar que a gente guarda. Se for só você, é só seguir.',
-  gesto: 'Agora, a sua palavra', gestoNota: '{quem}, a gente conta com {voces}', gestoPasso: 'O seu sim',
+  junto: 'Quem vem com você?', juntoNota: 'Cada nome é um lugar que a gente guarda. Se vier só você, é só seguir.',
+  gesto: 'Agora, a sua palavra', gestoNota: '{quem}, a gente conta com {voces}',
   acerto: 'O acerto do rodízio',
   pronto: '{guardado}', prontoNota: '{nome}, a gente espera por {voces}',
   recusar: 'Vamos sentir a sua falta', recusarNota: 'Obrigado por avisar a gente. Se quiser, deixe um recado.',
@@ -44,18 +41,18 @@ export interface OpcoesConfirmacao {
   origem: Site;
   /** Quem foi convidado, quando o site já sabe: o campo do nome chega preenchido. */
   nome?: string;
-  /** O gesto que marca a presença neste site, se ele tiver um: vira mais um passo. Sem gesto, o botão de "Quem vai" já guarda a presença. Resolve quando a pessoa termina; `fim` avisa que ela voltou ou fechou. */
-  gesto?(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[] }, fim: AbortSignal): Promise<{ assinatura?: string }>;
-  /** Desenha a lembrança no último passo, no meio da página e na largura dela. Se deixar vazio, o lugar dela some. */
+  /** O gesto que marca a presença neste site. Resolve quando a pessoa termina; `fim` avisa que ela voltou ou fechou. */
+  gesto(palco: HTMLElement, quem: { nome: string; pessoas: Pessoa[] }, fim: AbortSignal): Promise<{ assinatura?: string }>;
+  /** Desenha a lembrança no último passo, por cima da toalha. Se deixar vazio, ficam os marcadores de lugar. */
   lembranca(palco: HTMLElement, presenca: Presenca): void | Promise<void>;
-  /** Para o site mostrar os personagens em cada passo: `palco` é a toalha ao lado da pergunta, o mesmo do começo ao fim. Só aparece na tela grande. */
+  /** Para o site mostrar os personagens em cada passo: `palco` fica atrás dos marcadores de lugar e é o mesmo do começo ao fim. */
   aoPasso?(passo: Passo, palco: HTMLElement): void;
   textos?: Partial<Textos>;
 }
 
 let opcoes: OpcoesConfirmacao, fluxo: Fluxo | null = null, t: Textos = TEXTOS;
 let casamento: Casamento | null = null, presenca: Presenca | null = null, escrito: Rascunho = lerRascunho();
-/** O gesto já feito. Se a internet cair na hora de guardar, ninguém precisa repetir. */
+/** O gesto já feito. Se a internet cair na hora de guardar, ninguém precisa assinar de novo. */
 let feito: { assinatura?: string } | null = null;
 /** O que o servidor já tem: voltar e seguir sem mudar nada não grava de novo. */
 let gravado = '';
@@ -65,6 +62,7 @@ export const deveRetomar = () => (history.state as { folha?: unknown } | null)?.
 
 const lembrarEscrito = (mais: Partial<Rascunho>) => { escrito = { ...escrito, ...mais }; guardarRascunho(escrito); };
 const todos = (): Pessoa[] => [{ nome: arrumarNome(escrito.nome), crianca: false }, ...escrito.pessoas];
+const naMesa = () => fluxo!.mesa.por(todos().map((p) => p.nome));
 function trocarNomes(texto: string) {
   const nomes = todos().map((p) => comoChamar(p.nome)), quem = nomes.length > 4 ? [...nomes.slice(0, 3), `mais\u00a0${nomes.length - 3}`] : nomes;
   return texto.replaceAll('{nome}', nomes[0]).replaceAll('{quem}', juntarNomes(quem)).replaceAll('{voces}', nomes.length > 1 ? 'vocês' : 'você').replaceAll('{guardado}', guardadoDe(nomes.length));
@@ -72,44 +70,42 @@ function trocarNomes(texto: string) {
 const titulo = (texto: string) => el('h2', { classe: 'tela-titulo' }, trocarNomes(texto));
 const nota = (texto: string) => !!texto && el('p', { classe: 'tela-nota' }, trocarNomes(texto));
 const porCima = (texto: string) => el('p', { classe: 'folha-falha', role: 'alert' }, texto);
-/** No celular, abrir o teclado sem a pessoa pedir esconderia metade da tela logo na chegada. */
+/** No celular, abrir o teclado sem a pessoa pedir esconderia a mesa logo na chegada. */
 const comTeclado = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* ---------- quem vai ---------- */
 const telaNome = (reclamacao = ''): Tela => {
   let primeira = true;
-  return { id: 'nome', passo: 'nome', montar() {
+  return { id: 'nome', passo: 'quem', montar() {
     const seguir = () => { if (!nomeVale(l.entrada.value)) return l.reclamar(FALTA_NOME); lembrarEscrito({ nome: arrumarNome(l.entrada.value) }); fluxo!.ir(telaWhatsapp()); };
-    const l = linhaDoNome(escrito.nome, (v) => lembrarEscrito({ nome: v }), seguir), chegando = primeira;
+    const l = linhaDoNome(escrito.nome, (v) => { lembrarEscrito({ nome: v }); fluxo!.mesa.por([v]); }, seguir), chegando = primeira;
     primeira = false;
+    fluxo!.mesa.guardar(false); fluxo!.mesa.por([escrito.nome]);
     if (reclamacao) { const r = reclamacao; reclamacao = ''; setTimeout(() => l.reclamar(r)); }
     return { corpo: [titulo(t.nome), nota(t.nomeNota), l.raiz], foco: !chegando || comTeclado() ? l.entrada : null,
       pe: [botao('Seguir', seguir), botao('Não vou conseguir ir', () => fluxo!.ir(telaRecusar()), 'ligacao')] };
   } };
 };
-const telaWhatsapp = (reclamacao = ''): Tela => ({ id: 'whatsapp', passo: 'whatsapp', montar() {
+const telaWhatsapp = (reclamacao = ''): Tela => ({ id: 'whatsapp', passo: 'quem', montar() {
   const seguir = () => { const n = lerWhatsapp(l.entrada.value); if (!n) return l.reclamar(reclamarWhatsapp(l.entrada.value)); lembrarEscrito({ whatsapp: n }); fluxo!.ir(telaJunto()); };
   const l = linhaDoWhatsapp(escrito.whatsapp, (v) => lembrarEscrito({ whatsapp: v }), seguir);
+  fluxo!.mesa.por([escrito.nome]);
   if (reclamacao) { const r = reclamacao; reclamacao = ''; setTimeout(() => l.reclamar(r)); }
   return { corpo: [titulo(t.whatsapp), nota(t.whatsappNota), l.raiz], pe: [botao('Seguir', seguir)], foco: l.entrada };
 } });
-const telaJunto = (reclamacao = ''): Tela => ({ id: 'junto', passo: 'junto', montar(fim) {
+const telaJunto = (reclamacao = ''): Tela => ({ id: 'junto', passo: 'quem', montar() {
   const erro = porCima(reclamacao); reclamacao = '';
   const seguir = () => {
     const pessoas = lista.conferir();
     if (!pessoas) return;
     lembrarEscrito({ pessoas }); erro.textContent = '';
-    if (opcoes.gesto && !feito) return fluxo!.ir(telaGesto());
-    // sem gesto, ou com a palavra já dada: guarda aqui mesmo e segue para o rodízio
-    void esperar(b, async () => {
-      guardando.hidden = false;
-      try { await gravar(); if (!fim.aborted) fluxo!.ir(depoisDeGuardar()); } catch (x) { if (!fim.aborted) mostrarFalha(comoFalha(x), erro); } finally { guardando.hidden = true; }
-    }, 'Guardando o seu lugar');
+    if (!feito) return fluxo!.ir(telaGesto());
+    // a palavra já foi dada: só atualiza quem vai e segue para o acerto
+    void esperar(b, async () => { try { await gravar(); fluxo!.ir(depoisDoGesto()); } catch (x) { mostrarFalha(comoFalha(x), erro); } });
   };
-  const guardando = el('p', { classe: 'so-leitor', role: 'status', hidden: true }, 'Guardando o seu lugar');
-  const rotulo = () => { const n = escrito.pessoas.length, quem = n ? `somos ${n + 1}` : 'vou só eu'; return opcoes.gesto && !feito ? quem[0].toUpperCase() + quem.slice(1) : `Confirmar, ${quem}`; }, b = botao(rotulo(), () => seguir());
-  const lista = listaDeQuem({ primeiro: () => escrito.nome, pessoas: escrito.pessoas, casamento: casamento ?? { maximo: 8, crianca: { ate: 0, valor: 0 } }, mudou: (pessoas) => { lembrarEscrito({ pessoas }); b.textContent = rotulo(); }, seguir });
-  return { corpo: [titulo(t.junto), nota(t.juntoNota), lista.raiz], pe: [erro, guardando, b] };
+  const rotulo = () => (escrito.pessoas.length ? `Somos ${escrito.pessoas.length + 1}` : 'Vou só eu'), b = botao(rotulo(), () => seguir());
+  const lista = listaDeQuem({ primeiro: () => escrito.nome, pessoas: escrito.pessoas, casamento: casamento ?? { maximo: 8, crianca: { ate: 0, valor: 0 } }, mesa: fluxo!.mesa, mudou: (pessoas) => { lembrarEscrito({ pessoas }); b.textContent = rotulo(); }, seguir });
+  return { corpo: [titulo(t.junto), nota(t.juntoNota), lista.raiz], pe: [erro, b] };
 } });
 
 /* ---------- o gesto ---------- */
@@ -128,12 +124,14 @@ async function gravar() {
   gravado = cara;
   lembrarEscrito({ codigo: presenca.codigo });
   guardarMinha(presenca);
+  naMesa(); fluxo!.mesa.guardar(true);
 }
 const telaGesto = (): Tela => ({ id: 'gesto', passo: 'gesto', montar(fim) {
+  naMesa(); fluxo!.mesa.guardar(false);
   const palco = el('div', { classe: 'gesto-palco' }), recado = el('div', { classe: 'gesto-recado' });
   const guardar = async () => {
     recado.replaceChildren(el('p', { classe: 'esperando', role: 'status' }, el('span', { classe: 'agulha', 'aria-hidden': 'true' }), 'Guardando o seu lugar'));
-    try { await gravar(); if (!fim.aborted) fluxo!.trocar(depoisDeGuardar()); } catch (x) {
+    try { await gravar(); if (!fim.aborted) fluxo!.trocar(depoisDoGesto()); } catch (x) {
       if (fim.aborted) return;
       const erro = porCima('');
       mostrarFalha(comoFalha(x), erro);
@@ -145,7 +143,7 @@ const telaGesto = (): Tela => ({ id: 'gesto', passo: 'gesto', montar(fim) {
   const quem = { nome: escrito.nome, pessoas: todos() };
   void (async () => {
     // a cena do site pode falhar num aparelho antigo: ninguém fica sem confirmar por causa dela
-    try { feito = await opcoes.gesto!(palco, quem, fim); } catch (e) {
+    try { feito = await opcoes.gesto(palco, quem, fim); } catch (e) {
       if (fim.aborted) return;
       console.error('o gesto falhou', e);
       await new Promise<void>((ok) => { palco.replaceChildren(botao('Eu vou, podem contar comigo', () => ok())); });
@@ -158,24 +156,23 @@ const telaGesto = (): Tela => ({ id: 'gesto', passo: 'gesto', montar(fim) {
 
 /* ---------- o acerto ---------- */
 const contexto = (): Contexto => ({ fluxo: fluxo!, casamento: casamento!, presenca: presenca!, guardado: guardadoDe(presenca!.pessoas.length), combinado(p) { presenca = p; if (fluxo!.aberto) fluxo!.trocar(telaPronto()); } });
-function depoisDeGuardar(): Tela {
+function depoisDoGesto(): Tela {
   if (!faltaAcertar(presenca!)) return telaPronto();
   if (casamento) return telaAcerto(contexto(), '', t.acerto);
-  return telaQueBusca(fluxo!, 'Só um instante', async () => { casamento = await buscarCasamento(); return telaAcerto(contexto(), '', t.acerto); }, 'acerto');
+  return telaQueBusca(fluxo!, 'Só um instante', async () => { casamento = await buscarCasamento(); return telaAcerto(contexto(), '', t.acerto); });
 }
 
 /* ---------- pronto ---------- */
 const telaPronto = (reaberta = false): Tela => ({ id: 'pronto', passo: 'pronto', final: true, montar() {
-  const p = presenca!, lugar = el('div', { classe: 'tela-lembranca' }), espera = el('p', { classe: 'lembranca-espera', role: 'status' }, el('span', { classe: 'agulha', 'aria-hidden': 'true' }), 'Preparando a sua lembrança');
-  lugar.append(espera);
-  // o site desenha no lugar da espera; se não desenhar nada, não fica um buraco no meio da página
-  void Promise.resolve().then(() => opcoes.lembranca(lugar, p)).catch((e) => console.error('a lembrança falhou', e)).finally(() => { if (espera.isConnected || !lugar.childElementCount) lugar.remove(); });
+  const p = presenca!, mesa = fluxo!.mesa;
+  mesa.por(p.pessoas.map((x) => x.nome)); mesa.guardar(true);
+  mesa.lembranca.replaceChildren();
+  void Promise.resolve().then(() => opcoes.lembranca(mesa.lembranca, p)).catch((e) => { console.error('a lembrança falhou', e); mesa.lembranca.replaceChildren(); });
   return {
     corpo: [
       titulo(t.pronto), nota(t.prontoNota),
-      lugar,
-      cartaoDoAcerto(p),
       resumoDoLugar(p),
+      cartaoDoAcerto(p),
       botaoDaAgenda(p), botaoGuardarLink(p),
       caixaDeRecado(p, (novo) => { presenca = novo; lembrarEscrito({ recado: novo.recado }); }),
       el('p', { classe: 'tela-miudo tela-meio-certo' }, 'Se algo mudar, ', el('a', { classe: 'ligacao', href: `/meu?c=${p.codigo}` }, 'avise a gente por aqui')),
@@ -186,7 +183,7 @@ const telaPronto = (reaberta = false): Tela => ({ id: 'pronto', passo: 'pronto',
 
 /* ---------- não vai ---------- */
 const telaRecusar = (): Tela => ({ id: 'recusar', montar() {
-  const erro = porCima(''), l = linhaDoNome(escrito.nome, (v) => lembrarEscrito({ nome: v }), () => recado.focus());
+  const erro = porCima(''), l = linhaDoNome(escrito.nome, (v) => { lembrarEscrito({ nome: v }); fluxo!.mesa.por([v]); }, () => recado.focus());
   const recado = el('textarea', { rows: 3, maxlength: 500, placeholder: 'Um recado para nós dois, se quiser', 'aria-label': 'Recado para nós dois, se quiser', input: () => lembrarEscrito({ recado: recado.value }) });
   recado.value = escrito.recado;
   const b = botao('Avisar que não vou', () => {
@@ -211,24 +208,27 @@ const telaFechada = (c: Casamento): Tela => ({ id: 'fechada', final: true, monta
   pe: [botao('Fechar', () => fluxo!.fechar())],
 }) });
 
-function comecarOutra() { const de = presenca?.nome; esquecerRascunho(); escrito = { ...lerRascunho(), nome: opcoes.nome && opcoes.nome !== de ? opcoes.nome : '' }; presenca = null; feito = null; gravado = ''; }
+function comecarOutra() { const de = presenca?.nome; esquecerRascunho(); escrito = { ...lerRascunho(), nome: opcoes.nome && opcoes.nome !== de ? opcoes.nome : '' }; presenca = null; feito = null; gravado = ''; fluxo!.mesa.guardar(false); fluxo!.mesa.lembranca.replaceChildren(); }
 /** Quem já confirmou aqui não recomeça do zero: continua do ponto em que parou. */
 function daqui(p: Presenca): Tela {
   presenca = p;
   lembrarEscrito({ codigo: p.codigo, nome: p.nome, pessoas: p.pessoas.slice(1), recado: p.recado });
   if (p.resposta !== 'vou') return telaNome();
   feito = {};
+  naMesa(); fluxo!.mesa.guardar(true);
   return !p.acerto && faltaAcertar(p) ? telaAcerto(contexto(), '', t.acerto) : telaPronto(true);
 }
 
 export function abrirConfirmacao(o: OpcoesConfirmacao) {
   if (fluxo?.aberto) return;
   opcoes = o; t = { ...TEXTOS, ...o.textos };
-  fluxo ??= criarFluxo({ rotulo: 'Confirmar presença', caminho: etapas(o.gesto && t.gestoPasso), aoPasso: (passo, cena) => { try { opcoes.aoPasso?.(passo, cena); } catch (e) { console.error('a cena falhou', e); } } });
+  fluxo ??= criarFluxo({ rotulo: 'Confirmar presença', aoPasso: (passo, cena) => { try { opcoes.aoPasso?.(passo, cena); } catch (e) { console.error('a cena falhou', e); } } });
   if (o.nome && !escrito.nome) escrito = { ...escrito, nome: o.nome };
   const retomada = (history.state as { folha?: unknown } | null)?.folha === 'presenca', codigo = escrito.codigo ?? lerMinhas()[0]?.codigo;
+  fluxo.mesa.lembranca.replaceChildren(); fluxo.mesa.guardar(false);
   const noAr = buscarCasamento().then((c) => { casamento = c; return c; });
   if (codigo) {
+    fluxo.mesa.por([escrito.nome || lerMinhas()[0]?.nome || '']);
     fluxo.abrir(telaQueBusca(fluxo, 'Procurando o seu lugar', async () => {
       const [c, p] = await Promise.all([casamento ?? noAr.catch(() => buscarCasamento()), verPresenca(codigo).catch((x) => { if (x instanceof Falha && x.status === 404) { esquecerMinha(codigo); comecarOutra(); return null; } throw x; })]);
       casamento = c;

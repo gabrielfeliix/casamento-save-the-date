@@ -5,26 +5,12 @@ import { emCena } from '../comum/rolagem.ts';
 
 /** O que os dois fazem em cada trecho do filme: ela deita no ombro dele, aponta a hora do pedido, e no fim os dois se olham. */
 const REACAO = [[0, 0], [4, 1], [7.6, 2], [11.4, 0], [15, 1], [21.6, 3], [25.6, 1]] as const;
-/** A sala no escuro por cima dos dois, e a luz da tela desenhando a beira de cima deles. */
-function naPenumbra(luz: number[]) {
-  const beira = document.createElement('canvas'), b = beira.getContext('2d')!;
-  return (g: CanvasRenderingContext2D, tela: HTMLCanvasElement) => {
-    const { width: l, height: a } = tela, cor = luz.slice(0, 3).map(Math.round).join(' ');
-    beira.width = l; beira.height = a;
-    b.drawImage(tela, 0, 0); b.globalCompositeOperation = 'source-in';
-    let f = b.createLinearGradient(0, 0, 0, a); f.addColorStop(0, `rgb(${cor})`); f.addColorStop(0.45, `rgb(${cor} / .75)`); f.addColorStop(0.85, `rgb(${cor} / .15)`); b.fillStyle = f; b.fillRect(0, 0, l, a);
-    b.globalCompositeOperation = 'destination-out'; b.drawImage(tela, 0, 6);
-    g.save(); g.globalCompositeOperation = 'source-atop';
-    f = g.createLinearGradient(0, 0, 0, a); f.addColorStop(0, 'rgb(40 10 12 / .30)'); f.addColorStop(1, 'rgb(22 4 6 / .66)'); g.fillStyle = f; g.fillRect(0, 0, l, a);
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(1, 0.25 + (0.25 + luz[3] * 0.95) * 0.75); g.drawImage(beira, 0, 0); g.restore();
-  };
-}
 export function sessao() {
   const secao = document.querySelector<HTMLElement>('.sessao')!, filme = secao.querySelector('video')!, tela = secao.querySelector<HTMLButtonElement>('.telao')!, som = secao.querySelector<HTMLButtonElement>('.som')!;
-  const plateia = secao.querySelector<HTMLElement>('.plateia .cena-boneco')!, luz = [150, 110, 90, 0.5], dois = boneco(plateia, 'filme', naPenumbra(luz));
+  const plateia = secao.querySelector<HTMLElement>('.plateia .cena-boneco')!, dois = boneco(plateia, 'filme');
   filme.poster = '/arte/filme-capa.webp';
   let pose = -1;
-  const posar = (i: number) => { if (i === pose) return; pose = i; void dois.ir(i, 16); };
+  const posar = (i: number) => { if (i === pose) return; pose = i; dois.quadro(i); plateia.style.setProperty('--pose', `${i / (dois.n - 1) * 100}%`); };
   posar(0);
   const pequena = () => innerWidth < 800;
   const decidir = filmeNaVista(filme, () => pequena() ? '/video/filme-m.mp4' : '/video/filme.mp4', { margem: '300px 0px', podeTocar: () => !quieto() || pediu });
@@ -34,6 +20,7 @@ export function sessao() {
   const conta = document.createElement('canvas'); conta.width = conta.height = 8;
   const g = conta.getContext('2d', { willReadFrequently: true })!;
   let relogio = 0;
+  const luz = [150, 110, 90, 0.5];
   function iluminar() {
     if (filme.readyState >= 2) {
       g.drawImage(filme, 0, 0, 8, 8);
@@ -45,7 +32,7 @@ export function sessao() {
       secao.style.setProperty('--luz', luz.slice(0, 3).map(Math.round).join(' ')); secao.style.setProperty('--forca', (0.25 + luz[3] * 0.95).toFixed(3));
     }
     let p = 0; for (const [t, q] of REACAO) if (filme.currentTime >= t) p = q;
-    posar(p); dois.repintar();
+    posar(p);
   }
   emCena(secao, () => { clearInterval(relogio); relogio = window.setInterval(iluminar, 110); secao.classList.add('acesa'); }, () => { clearInterval(relogio); secao.classList.remove('acesa'); calar(); }, 0.2);
 

@@ -20,11 +20,9 @@ export async function abertura(aoAparecer: () => void) {
     lembrar('sim');
     secao.classList.add('pintada'); dica.hidden = true; pular.hidden = true;
   };
-  /** Pintura pronta: ele apoia o pincel e os dois mostram a parede. */
-  const mostram = () => void dois.roteiro([[5, 5200], [4, 1500]]);
-  const jaPronta = () => { acabou(); letreiro.pronto(); secao.classList.add('chama'); mostram(); };
+  const jaPronta = () => { acabou(); letreiro.pronto(); secao.classList.add('chama'); void dois.tocar(1, [4, 5, 5, 5, 5, 5], 1); };
 
-  if (jaPintou) { acabou(); letreiro.pronto(); mostram(); }
+  if (jaPintou) { acabou(); letreiro.pronto(); dois.quadro(5); }
   if (quieto()) { parada(); secao.classList.add('chama'); aoAparecer(); addEventListener('resize', parada); return; }
 
   const [{ montarPintura }] = await Promise.all([import('./cena/pintura.ts'), trazer('pintar'), document.fonts.load('500 60px "Bodoni Moda Variable"').catch(() => {})]).catch(() => [{ montarPintura: null }] as const);
@@ -36,7 +34,7 @@ export async function abertura(aoAparecer: () => void) {
   if (jaPintou) { aoAparecer(); secao.classList.add('chama'); return; }
 
   // ---------- a mão de quem visita ----------
-  let mao: ReturnType<typeof pintura.pegar> | null = null, qual = -1, ultima = performance.now(), comemora = false;
+  let mao: ReturnType<typeof pintura.pegar> | null = null, qual = -1, ultima = performance.now(), comemorou = 0;
   const onde = (e: PointerEvent) => { const r = tela.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const fim = new AbortController(), ouvir = { signal: fim.signal } as const;
   tela.addEventListener('pointerdown', (e) => {
@@ -51,8 +49,7 @@ export async function abertura(aoAparecer: () => void) {
     if (!mao || e.pointerId !== qual) return;
     for (const p of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) mao.ate(...onde(p));
     ultima = performance.now();
-    // enquanto a pessoa pinta, ele pinta junto
-    if (!comemora) { comemora = true; void dois.roteiro([[3, 80], [2, 0], [3, 80], [4, 900]], 1, 30).then(() => { comemora = false; }); }
+    if (ultima - comemorou > 900) { comemorou = ultima; dois.quadro(comemorou % 2 > 1 ? 2 : 1); setTimeout(() => { if (!terminou) dois.quadro(4); }, 430); }
     // conta só o que a pessoa pintou do que faltava
     if ((pintura.parte - inicial) / (1 - inicial) > 0.42) void terminar();
   }, ouvir);
@@ -74,13 +71,14 @@ export async function abertura(aoAparecer: () => void) {
     acabou();
     const fora = new IntersectionObserver(([e]) => { if (!e.isIntersecting) { fora.disconnect(); pintura!.jaPronta(); jaPronta(); } });
     fora.observe(secao);
-    void dois.roteiro(rapido ? [[3, 100], [4, 0]] : [[3, 60], [1, 0], [3, 60], [1, 0], [3, 60], [4, 0]], 1, 30);
+    void dois.tocar(9, [0, 1, 2, 3], rapido ? 1 : 3);
     await pintura!.terminar(rapido);
     aoAparecer();
+    dois.quadro(4);
     await esperar(rapido ? 0 : 180);
     void letreiro.escrever().then(() => { fora.disconnect(); secao.classList.add('chama'); });
     await esperar(1500);
-    mostram();
+    void dois.tocar(1.4, [4, 5], 1);
     fim.abort();
   }
 
@@ -88,12 +86,14 @@ export async function abertura(aoAparecer: () => void) {
   dois.quadro(0);
   await esperar(650);
   if (terminou) return;
-  await dois.ir(3, 26); if (terminou) return;
+  dois.quadro(1); await esperar(210); if (terminou) return;
+  dois.quadro(2); await esperar(150); if (terminou) return;
+  dois.quadro(3);
   const r = dois.el.getBoundingClientRect(), s = secao.getBoundingClientRect();
   await pintura.primeira([(r.left - s.left + r.width * PONTA[0]) / s.width, (r.top - s.top + r.height * PONTA[1]) / s.height]);
   comecou = true; inicial = pintura.parte; ultima = performance.now();
   if (terminou) return;
-  void dois.ir(4);
+  dois.quadro(4);
   dica.classList.add('visto'); pular.classList.add('visto');
   vigia = window.setInterval(() => { if (!mao && !document.hidden && performance.now() - ultima > 6000) void terminar(); }, 300);
 }

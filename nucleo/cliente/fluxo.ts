@@ -1,14 +1,17 @@
-// A tela inteira onde tudo acontece um passo por vez. No alto, em que passo a pessoa está; o resto é da pergunta. Cuida das passagens, do foco, do voltar e do teclado do celular.
+// A tela inteira onde tudo acontece um passo por vez: a mesa de um lado, a pergunta do outro. Cuida das passagens, do foco, do voltar e do teclado do celular.
 import { CASAMENTO } from '../compartilhado/casamento.js';
 import { comoFalha } from './api.ts';
 import { desenho, el, ICONE } from './comum/dom.ts';
 import { janela } from './comum/janela.ts';
 import { cedoDemais } from './comum/toque.ts';
-import { marcar, type Etapa, type Passo } from './passos.ts';
+import { criarMesa, type Mesa } from './mesa.ts';
+
+export type Passo = 'quem' | 'gesto' | 'acerto' | 'pronto';
+const PASSOS: Passo[] = ['quem', 'gesto', 'acerto', 'pronto'];
 
 export interface Tela {
   id: string;
-  /** Em que ponto do caminho ela está. Sem passo, o caminho some. */
+  /** Em que ponto da costura lá de cima ela está. Sem passo, a costura some. */
   passo?: Passo;
   /** Desenha a tela de novo cada vez que ela aparece. O que a pessoa escreveu fica no rascunho, não aqui. */
   montar(fim: AbortSignal): { corpo: (Node | false | null)[]; pe?: (Node | false | null)[]; foco?: HTMLElement | null };
@@ -16,6 +19,7 @@ export interface Tela {
   final?: boolean;
 }
 export interface Fluxo {
+  mesa: Mesa;
   folha: HTMLDialogElement;
   abrir(tela: Tela, retomada?: boolean): void;
   /** Mais uma tela para dentro. */
@@ -34,7 +38,7 @@ export const DIA_E_HORA = `${DATA}, às ${CASAMENTO.hora.replace(':', 'h')}`;
 export const botao = (texto: string, fazer: (e: MouseEvent) => void, classe = 'botao') => el('button', { classe, type: 'button', click: fazer }, texto);
 
 /** Enquanto busca, um sinal calmo. Se a internet falhar, um botão para tentar de novo. Nada de volta: quem buscou já mudou a tela. */
-export const telaQueBusca = (fluxo: Fluxo, texto: string, buscar: () => Promise<Tela | null>, passo?: Passo): Tela => ({ id: 'buscando', passo, montar(fim) {
+export const telaQueBusca = (fluxo: Fluxo, texto: string, buscar: () => Promise<Tela | null>): Tela => ({ id: 'buscando', montar(fim) {
   const lugar = el('div', { classe: 'buscando', role: 'status' });
   const tentar = async () => {
     lugar.replaceChildren(el('span', { classe: 'agulha', 'aria-hidden': 'true' }), el('p', {}, texto));
@@ -48,30 +52,14 @@ export const telaQueBusca = (fluxo: Fluxo, texto: string, buscar: () => Promise<
   return { corpo: [lugar] };
 } });
 
-/** Onde a pessoa está: "Passo 2 de 5", o nome da etapa e uma fita em partes que vai enchendo. */
-function criarCaminho(caminho: readonly Etapa[]) {
-  const conta = el('span', {}), nome = el('b', {}), texto = el('p', { classe: 'fluxo-passo', role: 'status' }, conta, ' ', nome);
-  const partes = caminho.map(() => el('li', {}, el('span', { classe: 'so-leitor' }))), fita = el('ol', { classe: 'fluxo-fita', 'aria-label': 'Passos da confirmação' }, ...partes);
-  return { texto, fita, mostrar(passo?: Passo) {
-    const m = marcar(caminho, passo);
-    fita.hidden = !m;
-    if (!m) { conta.textContent = nome.textContent = ''; return; }
-    conta.textContent = `Passo ${m.numero} de ${m.total}`; nome.textContent = m.nome;
-    partes.forEach((li, i) => {
-      li.className = m.como[i];
-      li.firstElementChild!.textContent = `${caminho[i].nome}${m.como[i] === 'feita' ? ', feito' : ''}`;
-      if (i === m.numero - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-    });
-  } };
-}
-
-/** `caminho`: as etapas que a pessoa vai percorrer. Sem ele cada tela se basta. */
-export function criarFluxo({ rotulo, caminho = [], aoPasso, aoFechar }: { rotulo: string; caminho?: readonly Etapa[]; aoPasso?: (passo: Passo, cena: HTMLElement) => void; aoFechar?: () => void }): Fluxo {
-  const cena = el('div', { classe: 'mesa-cena' }), palco = el('div', { classe: 'fluxo-palco' }), onde = criarCaminho(caminho);
+/** `costurada`: mostra o caminho de quatro passos. Fora da confirmação cada tela se basta. */
+export function criarFluxo({ rotulo, costurada = true, aoPasso, aoFechar }: { rotulo: string; costurada?: boolean; aoPasso?: (passo: Passo, cena: HTMLElement) => void; aoFechar?: () => void }): Fluxo {
+  const mesa = criarMesa(DIA_E_HORA), palco = el('div', { classe: 'fluxo-palco' });
   const folha = el('dialog', { classe: 'fluxo', 'aria-label': rotulo });
+  const costura = el('ol', { classe: 'fluxo-costura', 'aria-hidden': 'true' }, ...PASSOS.map(() => el('li', {})));
+  const contagem = el('p', { classe: 'so-leitor' });
   const { abrir: abrirFolha, fechar, avancar, voltar } = janela(folha, { fora: false, aoVoltar, aoFechar: () => { fim.abort(); pilha.length = 0; soltar(); aoFechar?.(); } });
-  const botaoVoltar = el('button', { classe: 'fluxo-voltar', type: 'button', click: voltar }, desenho('0 0 24 24', ['M15 5l-7 7 7 7'], 'icone'), el('span', {}, 'Voltar'));
-  const topo = el('header', { classe: 'fluxo-topo' }, botaoVoltar, onde.texto, el('button', { classe: 'fluxo-fechar', type: 'button', 'aria-label': 'Fechar', click: fechar }, ICONE.fechar()), onde.fita);
+  const botaoVoltar = el('button', { classe: 'voltar', type: 'button', click: voltar }, desenho('0 0 24 24', ['M15 5l-7 7 7 7'], 'seta'), el('span', {}, 'Voltar'));
   const pilha: Tela[] = [];
   let fim = new AbortController(), passo: Passo | '' = '', mudou = 0;
 
@@ -90,10 +78,12 @@ export function criarFluxo({ rotulo, caminho = [], aoPasso, aoFechar }: { rotulo
     }
     folha.dataset.tela = tela.id; folha.dataset.passo = tela.passo ?? '';
     medir();
-    onde.mostrar(tela.passo);
+    const n = costurada && tela.passo ? PASSOS.indexOf(tela.passo) + 1 : 0;
+    costura.hidden = !n; contagem.textContent = n ? `Passo ${n} de ${PASSOS.length}` : '';
+    [...costura.children].forEach((li, i) => { li.classList.toggle('feito', i < n - 1 || tela.id === 'pronto'); li.classList.toggle('neste', i === n - 1 && tela.id !== 'pronto'); });
     botaoVoltar.hidden = pilha.length < 2 || !!tela.final;
     mudou = performance.now();
-    if (tela.passo && tela.passo !== passo) { passo = tela.passo; aoPasso?.(passo, cena); }
+    if (tela.passo && tela.passo !== passo) { passo = tela.passo; aoPasso?.(passo, mesa.cena); }
     const titulo = nova.querySelector<HTMLElement>('h2');
     if (titulo) titulo.tabIndex = -1;
     // na mesma hora do toque: depois dela o iPhone não abre mais o teclado
@@ -113,8 +103,9 @@ export function criarFluxo({ rotulo, caminho = [], aoPasso, aoFechar }: { rotulo
     if (!vista || vista.scale > 1.05) return;
     folha.style.setProperty('--alto', `${Math.round(vista.height)}px`);
     folha.style.setProperty('--desce', `${Math.round(vista.offsetTop)}px`);
-    folha.classList.toggle('baixa', vista.height < 600);
-    const apertada = vista.height < 440, mudouOLugar = apertada !== folha.classList.contains('apertada');
+    // no Pix a mesa vira barra antes: o desenho do código precisa caber
+    folha.classList.toggle('baixa', vista.height < (folha.dataset.tela === 'pix' ? 720 : 600));
+    const apertada = vista.height < 400, mudouOLugar = apertada !== folha.classList.contains('apertada');
     folha.classList.toggle('apertada', apertada);
     // o teclado acabou de subir: quem está escrevendo precisa ver o que escreve
     const campo = document.activeElement;
@@ -123,10 +114,9 @@ export function criarFluxo({ rotulo, caminho = [], aoPasso, aoFechar }: { rotulo
   function soltar() { vista?.removeEventListener('resize', medir); vista?.removeEventListener('scroll', medir); }
 
   return {
-    folha,
+    mesa, folha,
     abrir(tela, retomada = false) {
-      // a toalha com os personagens só cabe ao lado da pergunta, na tela grande
-      folha.replaceChildren(el('div', { classe: 'fluxo-caixa' }, el('div', { classe: 'fluxo-mesa', 'aria-hidden': 'true' }, cena, el('span', { classe: 'mono-fio' })), el('div', { classe: 'fluxo-lado' }, topo, palco)));
+      folha.replaceChildren(el('div', { classe: 'fluxo-caixa' }, el('div', { classe: 'fluxo-mesa' }, mesa.raiz, el('div', { classe: 'fluxo-topo' }, botaoVoltar, costura, el('button', { classe: 'fluxo-fechar', type: 'button', 'aria-label': 'Fechar', click: fechar }, ICONE.fechar()))), contagem, palco));
       palco.replaceChildren(); pilha.splice(0, pilha.length, tela); passo = '';
       document.body.append(folha);
       medir(); vista?.addEventListener('resize', medir); vista?.addEventListener('scroll', medir);

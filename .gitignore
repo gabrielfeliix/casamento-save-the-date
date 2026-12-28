@@ -9,4 +9,3 @@ arte/.codex-area
 .dados
 *.log
 .vercel
-__pycache__

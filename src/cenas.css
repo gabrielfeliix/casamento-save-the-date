@@ -106,8 +106,13 @@ body > :not(dialog) .botao:focus-visible { outline: 2.5px solid var(--marfim); o
 .telao:fullscreen { display: grid; place-items: center; background: #000; } .telao:fullscreen video { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
 .de-perto .sala { --tela: 100vw; }
 .plateia { position: relative; width: min(62vw, 58svh, 470px); margin-top: calc(var(--tela) * -.085); pointer-events: none; }
-.plateia .cena-boneco { width: 100%; position: relative; }
+.plateia .cena-boneco { width: 100%; position: relative; --pose: 0%; }
 .plateia .chao { left: -16%; right: -16%; bottom: -7%; height: 24%; background: radial-gradient(closest-side, rgb(10 1 2 / .8), rgb(10 1 2 / .45) 55%, transparent); }
+.noite, .contorno { position: absolute; inset: 0; }
+.cena-boneco:not([style*="background-image"]) > :is(.noite, .contorno) { display: none; }
+.noite { background: linear-gradient(rgb(40 10 12 / .30), rgb(22 4 6 / .66)); -webkit-mask: url(/arte/casal/filme.webp) var(--pose) 0 / 400% 100%; mask: url(/arte/casal/filme.webp) var(--pose) 0 / 400% 100%; }
+.contorno { background: linear-gradient(rgb(var(--luz)), rgb(var(--luz) / .75) 45%, rgb(var(--luz) / .15) 85%); opacity: calc(.25 + var(--forca) * .75);
+  -webkit-mask: url(/arte/casal/filme.webp) var(--pose) 0 / 400% 100%, url(/arte/casal/filme.webp) var(--pose) 5px / 400% 100%; -webkit-mask-composite: source-out; mask: url(/arte/casal/filme.webp) var(--pose) 0 / 400% 100%, url(/arte/casal/filme.webp) var(--pose) 5px / 400% 100%; mask-composite: subtract; }
 .som { margin-top: 30px; min-height: 48px; padding: 10px 14px; border: 0; background: none; color: var(--algodao); font: 650 1.0625rem/1.2 var(--corpo); text-decoration: underline; text-decoration-style: dashed; text-decoration-thickness: 1.5px; text-underline-offset: 6px; cursor: pointer; }
 .sessao :focus-visible { outline-color: var(--algodao); }
 
